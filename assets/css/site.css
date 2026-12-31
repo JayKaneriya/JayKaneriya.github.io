@@ -379,6 +379,7 @@ h3{font-size:20px;line-height:24px;font-weight:650;font-stretch:104%;text-wrap:b
 .send{display:grid;gap:var(--s2)}
 @media(min-width:640px){.send{grid-template-columns:1fr 1fr}}
 .form .btn-line{--rule:#7486a0}
+.optional{font-weight:400;color:var(--quiet)}
 .form-status{padding:var(--s2);background:var(--sun);border-radius:var(--r);font-weight:650}
 @media(min-width:640px){.field-row{grid-template-columns:1fr 1fr}.form{padding:var(--s4)}}
 @media(min-width:1000px){.contact-grid{grid-template-columns:5fr 6fr;gap:var(--s7);align-items:start}.contact-hero h1{font-size:64px;line-height:64px}.contact-hero{padding-bottom:var(--s7)}}

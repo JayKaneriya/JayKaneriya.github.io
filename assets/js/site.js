@@ -145,14 +145,20 @@
       const bad = fields.filter((el) => !check(el));
       if (bad.length) { bad[0].focus(); return; }
       const val = (id) => $(`#${id}`).value.trim();
-      const text = `${val('message')}\n\n${val('name')}\n${val('email')}`;
+      // WhatsApp shows *text* as bold; email stays plain.
+      const compose = (bold) => {
+        const details = [['Name', val('name')], ['Email', val('email')], ['Phone', val('phone')]]
+          .filter(([, v]) => v)
+          .map(([k, v]) => `${bold(`${k}:`)} ${v}`);
+        return ['Hello Jay,', `${bold('About:')} ${type.value}`, val('message'), details.join('\n'), 'Sent from jaykaneriya.github.io'].join('\n\n');
+      };
       const status = $('#formStatus');
       const viaWhatsApp = e.submitter && e.submitter.value === 'whatsapp';
       if (viaWhatsApp) {
-        window.open(`https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(`${type.value}\n\n${text}`)}`, '_blank', 'noopener');
+        window.open(`https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(compose((s) => `*${s}*`))}`, '_blank', 'noopener');
       } else {
-        const body = encodeURIComponent(text.replace(/\r?\n/g, '\r\n'));
-        location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(`${type.value}: ${val('name')}`)}&body=${body}`;
+        const body = encodeURIComponent(compose((s) => s).replace(/\r?\n/g, '\r\n'));
+        location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(`${type.value} - ${val('name')}`)}&body=${body}`;
       }
       status.textContent = viaWhatsApp
         ? 'WhatsApp should now be open with your message. Press send there.'
