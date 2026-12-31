@@ -10,6 +10,12 @@ const stroke = {
   copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',
   check: '<path d="M4 12.5 10 18 20 6"/>',
   up: '<path d="m6 15 6-6 6 6"/>',
+  web: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/>',
+  mobile: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
+  cart: '<path d="M2 3h3l3 12h10l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/>',
+  plug: '<path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0zM12 17v5"/>',
+  flow: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M6.5 10v4a3.5 3.5 0 0 0 3.5 3.5h4"/>',
+  refresh: '<path d="M20 11a8 8 0 0 0-14.5-4L3 9.5M3 4v5.5h5.5M4 13a8 8 0 0 0 14.5 4l2.5-2.5M21 20v-5.5h-5.5"/>',
 };
 export const icon = (name) => {
   if (!stroke[name]) throw new Error(`Unknown icon: ${name}`);

@@ -212,5 +212,15 @@
       scrollTrigger: { trigger: '#timeline', start: 'top 60%', end: 'bottom 60%', scrub: 0.3 },
     });
   }
+  // Content below the fold rises in once. Created after the dawn pin so positions include it.
+  const rise = $$('.proof div, .feature, .areas article, .jobs article, .recs figure, .doors article, .steps li')
+    .filter((el) => el.getBoundingClientRect().top > innerHeight);
+  if (rise.length) {
+    gsap.set(rise, { opacity: 0, y: 32 });
+    ScrollTrigger.batch(rise, {
+      start: 'top 90%', once: true,
+      onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.08, overwrite: true, clearProps: 'opacity,transform' }),
+    });
+  }
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
