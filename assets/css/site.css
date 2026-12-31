@@ -118,9 +118,10 @@ h3{font-size:20px;line-height:24px;font-weight:650;font-stretch:104%;text-wrap:b
 .nav-inner{display:flex;align-items:center;justify-content:space-between;height:var(--nav)}
 .brand{display:inline-flex;align-items:center;gap:var(--s1);min-height:40px;font-weight:700;font-stretch:110%;font-size:18px;text-decoration:none}
 .brand-mark{width:32px;height:32px}
-.brand-mark .sun{fill:var(--sun);transition:transform .4s var(--ease)}
-.brand-mark .line{stroke:currentColor;stroke-width:3;stroke-linecap:round}
-.brand:hover .sun{transform:translateY(-3px)}
+.brand-mark{transition:transform .3s var(--ease)}
+.brand-mark rect{fill:var(--sun)}
+.brand-mark path{fill:none;stroke:var(--night);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.brand:hover .brand-mark{transform:rotate(-6deg)}
 .nav-links{display:flex;align-items:center;gap:var(--s4)}
 .nav-links a:not(.btn){position:relative;padding-block:var(--s1);font-weight:550;text-decoration:none}
 .nav-links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--sun);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
@@ -285,15 +286,14 @@ h3{font-size:20px;line-height:24px;font-weight:650;font-stretch:104%;text-wrap:b
 @media(min-width:900px){.doors{grid-template-columns:1fr 1fr}.doors article{padding:var(--s5)}}
 
 /* ---------- Inner page hero ---------- */
-.page-hero{position:relative;overflow:hidden;padding-block:calc(var(--nav) + 32px) var(--s8);background:linear-gradient(var(--night) 0 48%,#16305a 78%,#46678f)}
+.page-hero{position:relative;overflow:hidden;padding-block:calc(var(--nav) + 32px) var(--s7);background:linear-gradient(var(--night) 0 48%,#16305a 78%,#46678f)}
 .page-hero .wrap{position:relative;z-index:1}
 .page-hero h1{max-width:18ch}
 .page-hero .lead{margin-top:var(--s3)}
 .page-hero .actions{margin-top:var(--s4)}
 .nb{white-space:nowrap}
-.sunrise{position:absolute;right:10%;bottom:-64px;width:160px;aspect-ratio:1;border-radius:50%;background:var(--sun)}
 .lost{min-height:72vh}
-@media(min-width:768px){.page-hero{padding-top:calc(var(--nav) + 56px)}.sunrise{width:224px;bottom:-96px}}
+@media(min-width:768px){.page-hero{padding-top:calc(var(--nav) + 56px)}}
 
 /* ---------- Services, skills, steps ---------- */
 .services{margin-top:var(--s5)}
@@ -389,7 +389,6 @@ h3{font-size:20px;line-height:24px;font-weight:650;font-stretch:104%;text-wrap:b
 .facts div{padding-block:var(--s1);border-top:1px solid var(--rule)}
 .links{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);margin-top:var(--s3)}
 .case-hero{background:var(--night)}
-.case-hero .sunrise{display:none}
 .case-hero{padding-bottom:var(--s6)}
 @media(min-width:768px){.facts div{display:grid;grid-template-columns:96px 1fr;gap:var(--s2)}}
 @media(min-width:1000px){.case-head{grid-template-columns:1fr 1fr;gap:var(--s6)}}

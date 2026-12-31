@@ -47,7 +47,6 @@ function caseStudy(meta, body) {
       <img class="art" src="{{root}}assets/art/${meta.art}.webp" alt="${meta.artAlt}" width="1200" height="900">
     </div>
   </div>
-  <i class="sunrise" aria-hidden="true"></i>
 </header>
 <div class="wrap case-body" data-sky="day">
   <nav class="toc" aria-label="On this page"><ol>${toc.map(([, id, t]) => `<li><a href="#${slug(id)}">${t}</a></li>`).join('')}</ol></nav>

@@ -198,14 +198,6 @@
       .fromTo('.dawn-sun', { y: () => innerHeight * 0.4 }, { y: () => -innerHeight * (innerWidth < 768 ? 0.16 : 0.3), duration: 0.9 }, 0.1);
   }
 
-  // The same sunrise, smaller, on every other page.
-  if ($('.sunrise')) {
-    gsap.fromTo('.sunrise', { y: 48 }, {
-      y: -72, ease: 'none',
-      scrollTrigger: { trigger: '.page-hero', start: 'top top', end: 'bottom top', scrub: 0.4 },
-    });
-  }
-
   if ($('.timeline-fill')) {
     gsap.fromTo('.timeline-fill', { scaleY: 0 }, {
       scaleY: 1, ease: 'none',
