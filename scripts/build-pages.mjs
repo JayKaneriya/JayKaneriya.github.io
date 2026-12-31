@@ -5,12 +5,11 @@
 // Each source file starts with <!--json {...} --> metadata. Inside a file:
 //   {{root}}        path back to the site root
 //   {{icon:name}}   inline icon
-//   {{crumbs}}      breadcrumb trail
 //   {{> name}}      partial
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { page, icon, crumbs } from './site/layout.mjs';
+import { page, icon } from './site/layout.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const site = join(root, 'scripts/site');
@@ -26,7 +25,6 @@ function render(src, meta, rel) {
   const out = src
     .replace(/\{\{> ([\w-]+)\}\}/g, (_, n) => readFileSync(join(site, 'partials', `${n}.html`), 'utf8').trim())
     .replace(/\{\{icon:(\w+)\}\}/g, (_, n) => icon(n))
-    .replace(/\{\{crumbs\}\}/g, () => crumbs(meta, rel))
     .replace(/\{\{root\}\}/g, rel);
   const left = out.match(/\{\{[^}]*\}\}/);
   if (left) throw new Error(`Unresolved ${left[0]} in ${meta.path}`);
@@ -39,7 +37,6 @@ function caseStudy(meta, body) {
   const toc = [...body.matchAll(/<section id="([\w-]+)">\s*<h2>(.*?)<\/h2>/g)];
   return `<header class="page-hero case-hero" data-sky="night">
   <div class="wrap">
-    {{crumbs}}
     <div class="case-head">
       <div>
         <h1>${meta.name}</h1>

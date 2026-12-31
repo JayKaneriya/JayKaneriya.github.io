@@ -39,14 +39,6 @@ const breadcrumbLd = (crumbs) =>
     })),
   });
 
-export function crumbs(meta, root) {
-  const items = [['Home', 'index.html'], ...meta.crumbs];
-  return `<nav class="breadcrumb" aria-label="Breadcrumb"><ol>${items
-    .map(([name, path], i) =>
-      i === items.length - 1 ? `<li aria-current="page">${name}</li>` : `<li><a href="${root}${path}">${name}</a></li>`)
-    .join('')}</ol></nav>`;
-}
-
 function head(meta, root) {
   const url = `${ORIGIN}/${meta.path === 'index.html' ? '' : meta.path}`;
   const ld = [...(meta.jsonLd || []), ...(meta.crumbs ? [breadcrumbLd(meta.crumbs)] : [])];

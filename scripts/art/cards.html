@@ -39,13 +39,17 @@ svg{display:block}
 .trace b{color:#fff;font-weight:600}
 .trace .hit{background:var(--sun);color:var(--night);margin:0 -72px;padding:0 72px}
 .trace .hit b{color:var(--night)}
-/* resident */
-#resident{background:var(--mist)}
-.notice{background:#fff;padding:56px;margin-top:56px;border-radius:16px}
-.notice h1{margin:0;font-size:76px;line-height:80px}
-.notice p{margin-top:24px;color:var(--slate);font-size:38px;line-height:48px}
-.due{margin-top:auto;display:flex;gap:16px;align-items:center;font-size:36px}
-.due i{width:48px;height:48px;border-radius:8px;background:var(--night)}.due i.o{background:var(--sun)}.due span{margin-left:auto}
+/* sunrise */
+#sunrise{background:var(--mist)}
+#sunrise .top span{color:var(--night)}
+.erp{background:#fff;padding:48px;margin-top:48px;border-radius:16px}
+.erp small,.site small{display:block;font-size:32px;line-height:40px;color:var(--slate)}
+.erp h1{margin:8px 0 0;font-size:72px;line-height:80px}
+.sync{flex:1;width:100%}
+.sites{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.site{background:var(--night);color:#fff;padding:32px 40px;border-radius:16px}
+.site b{font-size:48px;line-height:56px;font-weight:750;font-stretch:112%}
+.site small{color:#a9b8ce}
 /* og */
 #og{height:630px;background:linear-gradient(#0b1730 0 30%,#1d3a66 70%,#7d8fa3 92%,#ffcf73);color:#fff;padding:72px}
 #og h1{font-size:96px;line-height:96px;margin:0;max-width:1000px}
@@ -69,9 +73,10 @@ svg{display:block}
 <div class="c" id="exception"><div class="top"><b>Exception Tracker</b><span>1 issue, 23 events</span></div>
 <svg style="margin-top:56px" width="1056" height="200" viewBox="0 0 1056 200" fill="#2c4468"><rect y="170" width="56" height="30"/><rect x="80" y="180" width="56" height="20"/><rect x="160" y="160" width="56" height="40"/><rect x="240" y="176" width="56" height="24"/><rect x="320" y="184" width="56" height="16"/><rect x="400" y="150" width="56" height="50"/><rect x="480" y="172" width="56" height="28"/><rect x="560" y="0" width="56" height="200" fill="#ffb224"/><rect x="640" y="60" width="56" height="140" fill="#ffb224"/><rect x="720" y="150" width="56" height="50"/><rect x="800" y="180" width="56" height="20"/><rect x="880" y="184" width="56" height="16"/><rect x="960" y="176" width="56" height="24"/></svg>
 <div class="trace"><div><b>Call to a member function on null</b></div><div class="hit"><b>InvoiceController.php</b> line 84</div><div>BillingService.php line 212</div><div>Pipeline.php line 170</div><div>Kernel.php line 141</div></div></div>
-<div class="c" id="resident"><div class="top"><b>Resident App</b><span style="color:#0b1730">Notice board</span></div>
-<div class="notice"><h1>Water off in Wing B,<br>10 to 12</h1><p>Tank cleaning. Please store water before 10.</p></div>
-<div class="due">Maintenance <i></i><i></i><i></i><i></i><i></i><i class="o"></i><span>1 due</span></div></div>
+<div class="c" id="sunrise"><div class="top"><b>Sunrise</b><span>One ERP, two brands</span></div>
+<div class="erp"><small>Product, changed once</small><h1>Dual towel rail</h1></div>
+<svg class="sync" viewBox="0 0 1056 190" fill="none" stroke="#0b1730" stroke-width="12"><path d="M528 0V55Q528 95 488 95H292Q252 95 252 135V190M528 55Q528 95 568 95H764Q804 95 804 135V190"/><circle cx="528" cy="78" r="30" fill="#ffb224" stroke="none"/></svg>
+<div class="sites"><div class="site"><b>Aquatic</b><small>Website updated</small></div><div class="site"><b>Q-Bon</b><small>Website updated</small></div></div></div>
 <div class="c" id="og"><h1>I build digital things that work.</h1><p>Jay Kaneriya, senior full-stack developer</p><div class="sun"></div><svg class="hill" width="1200" height="110" viewBox="0 0 1200 110"><path d="M0 60C200 0 420 90 640 60S1000 10 1200 70V110H0Z" fill="#0b1730"/></svg></div>
 <script>document.getElementById(new URLSearchParams(location.search).get('c')||'paperly').classList.add('on')</script>
 </body></html>

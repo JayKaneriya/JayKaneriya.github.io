@@ -25,7 +25,6 @@ small{font-size:24px;line-height:32px;color:var(--slate);font-weight:500}
 .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .slots .box{text-align:center;padding:24px 0;font-weight:650}.slots .no{color:#8696ad;text-decoration:line-through}.slots .yes{background:var(--sun);border-color:var(--sun);font-weight:750}
 #zimdle-chart{grid-template-rows:auto 1fr}
-#resident-mobile{grid-template-columns:1fr 432px}
 .dark .phone small{color:var(--slate)}
 .phone{width:336px;height:688px;margin:56px 48px;border:12px solid #fff;border-radius:48px;background:var(--sky);color:var(--night);padding:32px 24px;overflow:hidden}
 </style></head><body>
@@ -79,16 +78,6 @@ small{font-size:24px;line-height:32px;color:var(--slate);font-weight:500}
 <div class="tr"><div><b>Payment webhook timed out</b><br><small>StripeWebhookJob.php, line 41</small></div><b>9</b><span>High</span></div>
 <div class="tr"><div><b>Undefined array key “region”</b><br><small>ReportBuilder.php, line 130</small></div><b>4</b><span>Low</span></div></div></div>
 
-<div class="s dark" id="resident-mobile"><div class="p"><small>Society admin</small><h1>Maintenance requests</h1>
-<style>#resident-mobile .tr{grid-template-columns:1fr 190px;height:112px}</style>
-<div style="margin-top:40px"><div class="tr"><div><b>Lift stuck on floor 3</b><br><small>Wing A, assigned to Ravi</small></div><span class="sunb" style="padding:8px 0">In progress</span></div>
-<div class="tr"><div><b>Tap leaking</b><br><small>Flat B-204, not assigned</small></div><span>Open</span></div>
-<div class="tr"><div><b>Parking light out</b><br><small>Basement, assigned to Meera</small></div><span>Assigned</span></div>
-<div class="tr"><div><b>Gate intercom</b><br><small>Main gate, done today</small></div><span>Resolved</span></div></div></div>
-<div><div class="phone stack" style="gap:20px"><div><small>Flat B-204</small><h2 style="font-size:32px;line-height:40px">Good morning</h2></div>
-<div class="sunb" style="text-align:left;padding:20px">Water off<br>10 to 12</div>
-<div class="box" style="padding:16px 20px"><b>Visitor pass</b><svg width="112" height="112" viewBox="0 0 7 7" style="margin-top:12px" fill="#0b1730" shape-rendering="crispEdges"><path d="M0 0h3v3H0zM4 0h1v1H4zM6 0h1v2H6zM0 4h1v1H0zM2 4h2v1H2zM5 3h1v2H5zM0 6h2v1H0zM3 6h1v1H3zM5 6h2v1H5zM3 2h1v1H3z"/><path d="M1 1h1v1H1z" fill="#fff"/></svg></div>
-<div class="box row" style="padding:16px 20px"><span>Dues</span><b>₹2,400</b></div></div></div></div>
 <script>
 document.getElementById('b').innerHTML=[24,18,30,22,14,20,28,16,24,34,20,18,26,40,208,150,72,36,24,20,28,18,22,16].map((h,i)=>`<rect x="${i*46}" y="${208-h}" width="32" height="${h}"${h>70?' fill="#ffb224"':''}/>`).join('');
 document.getElementById(new URLSearchParams(location.search).get('c')||'paperly-forms').classList.add('on');
