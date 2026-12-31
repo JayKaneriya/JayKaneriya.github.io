@@ -1,0 +1,178 @@
+<!--json
+{
+  "name": "Paperly",
+  "art": "paperly",
+  "artAlt": "Illustration of a Paperly excursion form with approvals and a parent signature",
+  "next": [
+    "Megathy",
+    "megathy.html"
+  ],
+  "title": "Paperly Case Study: School Operations SaaS | Jay Kaneriya",
+  "description": "Jay Kaneriya's senior Laravel/Vue production work on Paperly, form builders, workflow automation, permissions and SIS integrations for a K-12 school operations platform.",
+  "summary": "School operations software used every school day by teachers and parents across Australia.",
+  "crumbs": [
+    [
+      "Projects",
+      "projects.html"
+    ],
+    [
+      "Paperly",
+      "case-studies/paperly.html"
+    ]
+  ],
+  "facts": [
+    [
+      "Role",
+      "Senior Web Application Developer"
+    ],
+    [
+      "When",
+      "July 2022 to August 2026, remote with the Perth team"
+    ],
+    [
+      "Scale",
+      "250+ schools joined for 2026, by Paperly’s own public count"
+    ],
+    [
+      "Stack",
+      "Laravel, Vue.js, MySQL, REST APIs"
+    ]
+  ],
+  "links": [
+    [
+      "paperly.education",
+      "https://paperly.education/"
+    ],
+    [
+      "iOS app",
+      "https://apps.apple.com/au/app/paperly/id1441275647"
+    ]
+  ],
+  "cta": {
+    "title": "Need software for a complicated process?",
+    "text": "Forms, approvals, permissions and integrations are the work I did here for four years.",
+    "primary": [
+      "Start a project",
+      "contact.html?type=project"
+    ],
+    "secondary": [
+      "Discuss a full-time role",
+      "contact.html?type=fulltime"
+    ]
+  }
+}
+-->
+    <section id="context">
+      <h2>Overview</h2>
+      <p>Paperly is a cloud-based K-12 school operations and workflow platform. It sits beside a school’s SIS and LMS: digitising the operational work that those systems are not built for: trips and excursions, digital forms, compliance, risk assessments, announcements, approvals and parent/staff communication.</p>
+    </section>
+
+    <section id="project-context">
+      <h2>Project context</h2>
+      <p>It serves independent schools, government schools, Catholic/Diocesan systems and multi-campus organisations. Public product materials list integrations with systems such as Synergetic, TASS, Schoolbox, Veracross, SEQTA, Wonde, Digistorm and Microsoft identity services.</p>
+      <p>The product codebase is a <strong>modular Laravel + Vue.js</strong> application with role-specific portals (staff, parent, student, external), REST APIs, MySQL, and an abstraction layer for school management system (SIS) sync.</p>
+    </section>
+
+    <section id="responsibility">
+      <h2>My role</h2>
+      <p>I joined as a <strong>Senior Web Application Developer</strong> and worked remotely with the Perth-based team from July 2022 to August 2026. This is my strongest recent production experience: end-to-end feature work on a live multi-school platform, not a greenfield demo.</p>
+      <ul>
+        <li>Built and maintained school administration modules used daily by teachers and parents across Australian schools.</li>
+        <li>Delivered <strong>excursion / trip workflows</strong>, sports and music coordination, parent-teacher interviews and assessment calendars.</li>
+        <li>Implemented <strong>dynamic form builders</strong>, multi-step approval workflows and notification-driven submission lifecycles.</li>
+        <li>Owned <strong>permissions and role boundaries</strong> across administrators, staff, parents and students in a multi-school context.</li>
+        <li>Designed REST APIs and MySQL schemas; integrated third-party SIS/LMS and identity services in Agile production releases.</li>
+        <li>Supported geolocation-enabled activity workflows and ongoing production debugging, testing and delivery.</li>
+      </ul>
+    </section>
+
+    <section id="solution">
+      <h2>What I built</h2>
+      <h3>Backend</h3>
+      <p>School operations were modelled as composable Laravel modules behind role portals: staff configure and approve; parents consent and submit; students participate where needed. Laravel services and repositories own domain rules.</p>
+      <h3>Database</h3>
+      <p>MySQL schemas persist school data, submissions, approvals and permission state across a multi-school context.</p>
+      <h3>APIs and integrations</h3>
+      <p>REST APIs and SIS clients keep people, classes, medical and contact data in sync. Vue.js surfaces handle dense calendars, forms and permission follow-up.</p>
+      <h3>Authentication and permissions</h3>
+      <p>Role boundaries for administrators, staff, parents, students and external users, including school-scoped access so data does not leak across schools.</p>
+
+      <figure class="shot">
+        <img src="{{root}}assets/screens/paperly-forms.webp" alt="Form builder for an excursion consent form, with an approval path from teacher to leadership to parents" width="1200" height="800" loading="lazy">
+        <figcaption>Building a consent form. Some questions only appear when they are needed, and the approval path is always visible. Redrawn with sample data.</figcaption>
+      </figure>
+
+      <h3>Excursion &amp; permission flow</h3>
+      <ol class="flow" aria-label="Excursion workflow">
+        <li><b>Staff set up</b><span>Trip details and risk</span></li>
+        <li><b>Approvals</b><span>One or more stages</span></li>
+        <li><b>Parent forms</b><span>Consent and medical details</span></li>
+        <li><b>Tracking</b><span>Who has not replied yet</span></li>
+        <li><b>Trip day</b><span>Calendar and follow-up</span></li>
+      </ol>
+      <p class="diagram-cap">How an excursion moves from a teacher’s plan to the day itself.</p>
+
+      <h3>Module map</h3>
+      <div class="cap-grid">
+        <div class="cap"><b>Excursions &amp; activities</b><span>Trips, sports, music, geolocation-aware activity workflows and follow-up</span></div>
+        <div class="cap"><b>Form builder</b><span>Dynamic forms, submission lifecycle, multi-step approvals and notifications</span></div>
+        <div class="cap"><b>Calendars &amp; interviews</b><span>Assessment calendars, events and parent-teacher interview scheduling</span></div>
+        <div class="cap"><b>Compliance &amp; ops</b><span>Policies/procedures, training induction, reception and school settings surfaces</span></div>
+        <div class="cap"><b>Identity &amp; portals</b><span>Staff, parent, student and external portals with school identity federation</span></div>
+        <div class="cap"><b>SIS integrations</b><span>Abstraction layer syncing people, classes and medical data from school systems</span></div>
+      </div>
+    </section>
+
+    <section id="challenges">
+      <h2>Technical challenges</h2>
+      <ul>
+        <li><strong>Dynamic workflows:</strong> reusable form and approval logic that still matches each school’s process, not a one-size-fits-all screen.</li>
+        <li><strong>Complex permissions:</strong> correct capability boundaries for admins, teachers, parents, students and external users without leaking cross-school data.</li>
+        <li><strong>SIS / third-party sync:</strong> keeping people, classes, medical and contact data accurate while schools run different student information systems.</li>
+        <li><strong>Geolocation &amp; activity ops:</strong> location-aware excursion and activity flows that remain usable for non-technical staff.</li>
+        <li><strong>Production reliability:</strong> shipping continuously into a live multi-school platform used every school day.</li>
+        <li><strong>Remote collaboration:</strong> senior delivery across timezones with a Perth-based product and engineering team.</li>
+      </ul>
+    </section>
+
+    <section id="architecture">
+      <h2>Architecture</h2>
+      <p>Paperly is organised as convention-based modules (controllers, models, services, repositories and role-scoped routes per domain). Clients hit role portals; Laravel owns business logic; MySQL persists school data; SIS and identity clients keep external systems aligned.</p>
+
+      <div class="arch" role="group" aria-label="Paperly architecture">
+        <div><p>Who uses it</p><ul><li>Staff portal</li><li>Parent portal</li><li>Student portal</li><li>External users and API</li></ul></div>
+        <div class="core"><p>Core</p><ul><li>Laravel modules, Vue.js and REST APIs</li></ul></div>
+        <div><p>Connected to</p><ul><li>MySQL</li><li>School information systems</li><li>Identity and single sign-on</li><li>Notifications</li></ul></div>
+      </div>
+      <p class="diagram-cap">Four portals share one modular core. Outside systems stay behind their own integration layer.</p>
+    </section>
+
+    <section id="integrations">
+      <h2>Integrations and infrastructure</h2>
+      <p>School data sync is abstracted behind a school-management interface so the same modules can run against different SIS products. Public Paperly materials and the product integration surface include Synergetic, TASS, Veracross, SEQTA, Schoolbox, Wonde, Digistorm and Microsoft identity, plus payments and venue/contractor tooling where schools need them.</p>
+      <h3>Security</h3>
+      <p>Access is role- and school-scoped. Form submissions, medical details and parent consent sit behind permission checks rather than a shared admin surface.</p>
+      <h3>Deployment</h3>
+      <p>Work shipped through Agile production releases on a live multi-school platform, including testing, debugging and ongoing support with the remote Perth team.</p>
+    </section>
+
+    <section id="outcomes">
+      <h2>Results</h2>
+      <p>Four years of stable senior delivery on a live education SaaS: workflow-heavy modules shipped and supported in production. Paperly publicly states that more than 250 schools joined for 2026 and beyond.</p>
+      <ul>
+        <li>Four years of stable senior delivery on a live multi-school education SaaS.</li>
+        <li>Modules used daily by thousands of teachers and parents across Australian schools.</li>
+        <li>Paperly publicly states that more than 250 schools joined for 2026 and beyond.</li>
+      </ul>
+    </section>
+
+    <section id="technology">
+      <h2>Technology</h2>
+      <ul>
+        <li><strong>Backend:</strong> Laravel (PHP), MySQL, REST APIs, modular services/repositories, queued jobs where workflows need them</li>
+        <li><strong>Frontend:</strong> Vue.js, JavaScript: staff/parent/student portal UIs for calendars, forms and permissions</li>
+        <li><strong>Domain:</strong> excursions, form builder, calendars, parent-teacher interviews, cocurricular, policies, enrolment, permissions</li>
+        <li><strong>Integrations:</strong> SIS/LMS clients (e.g. Synergetic, TASS, Veracross, SEQTA, Schoolbox, Wonde), identity federation, notifications</li>
+        <li><strong>Delivery:</strong> Agile production releases, remote collaboration, debugging and ongoing support on a multi-school live platform</li>
+      </ul>
+    </section>

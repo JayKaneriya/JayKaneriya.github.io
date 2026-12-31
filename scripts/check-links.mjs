@@ -35,7 +35,7 @@ for (const page of pages) {
     }
     const clean = href.split('#')[0].split('?')[0];
     if (!clean) continue;
-    const target = resolve(dirname(page), clean);
+    const target = clean.startsWith('/') ? join(root, clean) : resolve(dirname(page), clean);
     if (!existsSync(target)) {
       broken.push({ page: page.replace(root, ''), href });
     }

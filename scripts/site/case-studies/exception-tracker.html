@@ -1,0 +1,139 @@
+<!--json
+{
+  "name": "Exception Tracker",
+  "art": "exception",
+  "artAlt": "Illustration of a grouped exception with its stack trace",
+  "next": [
+    "Resident App",
+    "resident-app.html"
+  ],
+  "title": "Exception Tracker Case Study | Jay Kaneriya",
+  "description": "How Jay Kaneriya designed Exception Tracker, a multi-tenant observability SaaS for ingesting, grouping and triaging production exceptions with SDKs and Stripe billing.",
+  "summary": "My own error-tracking product: capture exceptions, group them into issues, alert the right person.",
+  "crumbs": [
+    [
+      "Projects",
+      "projects.html"
+    ],
+    [
+      "Exception Tracker",
+      "case-studies/exception-tracker.html"
+    ]
+  ],
+  "facts": [
+    [
+      "Type",
+      "Independent project, in progress. No commercial users."
+    ],
+    [
+      "SDKs",
+      "JavaScript, Node, PHP, Laravel, Python, Rust, iOS and Android"
+    ],
+    [
+      "Stack",
+      "Laravel, Sanctum, Horizon, PostgreSQL, Redis, Stripe"
+    ]
+  ],
+  "cta": {
+    "title": "Need this kind of systems work?",
+    "text": "Queues, multi-tenant data and billing, on your product instead of mine.",
+    "primary": [
+      "Start a project",
+      "contact.html?type=project"
+    ],
+    "secondary": [
+      "See client work",
+      "projects.html"
+    ]
+  }
+}
+-->
+    <section id="context">
+      <h2>Overview</h2>
+      <p>Exception Tracker is an independent <strong>multi-tenant observability SaaS</strong> for developers and DevOps teams: ingest production errors, group them into issues, set alerts, and debug with traces, uptime monitors and session replay in one place. It is in progress and has no commercial adoption to claim.</p>
+    </section>
+
+    <section id="project-context">
+      <h2>Project context</h2>
+      <p>The codebase is a <strong>Laravel</strong> monolith with Sanctum auth, Redis/Horizon queues, Stripe billing, tenant-scoped data, Blade customer dashboards and official SDKs under <code>platform/sdk/</code>.</p>
+    </section>
+
+    <section id="responsibility">
+      <h2>My role</h2>
+      <ul>
+        <li>Designed and built a <strong>full observability product</strong>: ingest protocol, issue grouping, triage UI and alert workflows.</li>
+        <li>Implemented <strong>tenant isolation</strong> so organizations keep projects, issues, monitors and billing scoped per tenant.</li>
+        <li>Shipped <strong>official SDKs</strong> (JavaScript, Node, PHP, Laravel, Python, Rust, plus native iOS/Android MVPs) for capture and flush.</li>
+        <li>Added monitoring surfaces: HTTP uptime checks, cron heartbeats, charted HTTP/SQL/queue signals and session replay capture.</li>
+        <li>Wired <strong>Stripe</strong> subscriptions / usage-oriented billing and admin/customer dashboards for ops and revenue views.</li>
+      </ul>
+    </section>
+
+    <section id="challenges">
+      <h2>Technical challenges</h2>
+      <ul>
+        <li>Collapsing noisy exception events into actionable issues without losing searchable history.</li>
+        <li>Keeping multi-tenant isolation correct across ingest, queries, alerts and billing.</li>
+        <li>Packaging one product surface for exceptions, traces, uptime and replay, without Datadog-level complexity.</li>
+      </ul>
+    </section>
+
+    <section id="solution">
+      <h2>What I built</h2>
+      <h3>Backend</h3>
+      <p>SDK ingest into a Laravel API, intelligent issue grouping, severity-aware triage dashboards, Horizon-backed jobs, Stripe plans and optional enterprise auth hooks (SAML/SCIM foundations), so production debugging stays in one workflow.</p>
+      <h3>Authentication and permissions</h3>
+      <p>Sanctum authentication with tenant isolation so organizations keep projects, issues, monitors and billing scoped per tenant.</p>
+      <h3>Payments</h3>
+      <p>Stripe subscriptions / usage-oriented billing with admin and customer dashboards.</p>
+      <h3>Performance</h3>
+      <p>Redis and Horizon queues absorb ingest and alert work so the dashboard stays a triage surface rather than a processing bottleneck.</p>
+
+      <figure class="shot">
+        <img src="{{root}}assets/screens/exception-chart.webp" alt="Issue list with an event spike and three grouped errors sorted by severity" width="1200" height="800" loading="lazy">
+        <figcaption>A spike in events, grouped into three issues. Redrawn with sample data.</figcaption>
+      </figure>
+
+      <h3>Triage loop</h3>
+      <ol class="flow" aria-label="Triage loop">
+        <li><b>Capture</b><span>SDKs and traces</span></li>
+        <li><b>Group</b><span>Events become issues</span></li>
+        <li><b>Triage</b><span>Assign, tag, resolve</span></li>
+        <li><b>Alert</b><span>Rules and email</span></li>
+      </ol>
+      <p class="diagram-cap">An event is captured, grouped into an issue, triaged, and turned into an alert.</p>
+
+      <h3>Capability map</h3>
+      <div class="cap-grid">
+        <div class="cap"><b>Issue triage</b><span>Group, filter unresolved, assign, tag and resolve</span></div>
+        <div class="cap"><b>Monitoring</b><span>HTTP uptime, cron check-ins, HTTP/SQL/queue charts</span></div>
+        <div class="cap"><b>Session replay</b><span>DOM snapshot + network/console capture for debug context</span></div>
+        <div class="cap"><b>SaaS billing</b><span>Stripe plans with tenant-scoped usage and admin revenue views</span></div>
+      </div>
+
+      <h3>How it fits together</h3>
+      <div class="arch" role="group" aria-label="Exception Tracker architecture">
+        <div><p>Sends data</p><ul><li>Eight SDKs</li><li>OTLP traces</li><li>Uptime and cron checks</li></ul></div>
+        <div class="core"><p>Core</p><ul><li>Laravel API with Horizon queues</li></ul></div>
+        <div><p>Connected to</p><ul><li>PostgreSQL</li><li>Redis</li><li>Stripe billing</li></ul></div>
+      </div>
+      <p class="diagram-cap">Queues absorb the incoming events so the dashboard stays quick.</p>
+    </section>
+
+    <section id="outcomes">
+      <h2>Results</h2>
+      <p>A personal full-stack observability product with <strong>eight SDKs and native MVPs</strong>, demonstrating tenant isolation, ingest design, triage UX and billing. It is in progress and has no production-adoption metrics yet; the count reflects implemented product scope, not an estimate.</p>
+      <ul>
+        <li>Implemented eight SDK / ingest surfaces in the current codebase.</li>
+        <li>Full observability product surface spanning exceptions, traces, uptime and session replay.</li>
+      </ul>
+    </section>
+
+    <section id="technology">
+      <h2>Technology</h2>
+      <ul>
+        <li><strong>Stack:</strong> Laravel, Sanctum, Horizon, PostgreSQL, Redis, Blade dashboards, OpenAPI / Swagger</li>
+        <li><strong>Integrations:</strong> Stripe Cashier, OAuth (GitHub/Google), SAML/SCIM foundations, OTLP traces</li>
+        <li><strong>Product surface:</strong> exceptions, issues, traces, uptime, session replay, SDK ingest, alerts, billing</li>
+      </ul>
+    </section>

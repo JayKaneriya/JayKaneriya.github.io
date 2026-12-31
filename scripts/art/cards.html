@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- Source for assets/art/*.webp and og-image.jpg. Open cards.html?c=paperly at 1200x900 (og: 1200x630), screenshot, export. -->
+<html lang="en"><head><meta charset="utf-8"><title>Card art</title>
+<style>
+@font-face{font-family:"Mona Sans";src:url(../../assets/fonts/mona-sans-latin.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%}
+:root{--night:#0b1730;--night2:#16294a;--line:#2c4468;--sky:#edf2f7;--mist:#c5d3e3;--slate:#4a5b75;--sun:#ffb224}
+*{box-sizing:border-box;margin:0}
+body{width:1200px;font:500 32px/40px "Mona Sans";color:var(--night);background:var(--sky)}
+.c{display:none;width:1200px;height:900px;padding:72px;position:relative;overflow:hidden}
+.c.on{display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:32px}
+.top b{font-weight:750;font-stretch:115%;font-size:40px}
+.top span{color:var(--slate)}
+h1{font-weight:750;font-stretch:112%;font-size:88px;line-height:88px;letter-spacing:-2px;margin-top:56px}
+svg{display:block}
+/* paperly */
+.rows{margin-top:auto}
+.row{display:flex;align-items:center;gap:32px;height:112px;border-top:3px solid var(--mist);font-size:38px}
+.row em{margin-left:auto;font-style:normal;color:var(--slate);font-size:32px}
+.tick{width:56px;height:56px;border-radius:50%;background:var(--night);display:grid;place-items:center}
+.wait{background:var(--sun)}
+.sig{font-weight:700}
+/* megathy */
+#megathy{background:var(--night2);color:#fff}
+#megathy .top span,#megathy .lab{color:#a9b8ce}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px}
+.slots i{font-style:normal;height:104px;border-radius:16px;border:3px solid var(--line);display:grid;place-items:center;font-size:36px;font-weight:600}
+.slots i.x{color:#5f7698;text-decoration:line-through}
+.slots i.s{background:var(--sun);border-color:var(--sun);color:var(--night);font-weight:750}
+/* zimdle */
+#zimdle{background:#fff}
+.score{display:flex;align-items:flex-end;gap:32px;margin-top:40px}
+.score b{font-size:232px;line-height:184px;font-weight:750;font-stretch:112%;letter-spacing:-8px}
+.score span{color:var(--slate);font-size:36px;line-height:48px}
+/* exception */
+#exception{background:var(--night);color:#fff;border:3px solid var(--line)}
+#exception .top span{color:#a9b8ce}
+.trace{margin-top:auto;font-size:34px;line-height:64px;color:#7f94b3}
+.trace b{color:#fff;font-weight:600}
+.trace .hit{background:var(--sun);color:var(--night);margin:0 -72px;padding:0 72px}
+.trace .hit b{color:var(--night)}
+/* resident */
+#resident{background:var(--mist)}
+.notice{background:#fff;padding:56px;margin-top:56px;border-radius:16px}
+.notice h1{margin:0;font-size:76px;line-height:80px}
+.notice p{margin-top:24px;color:var(--slate);font-size:38px;line-height:48px}
+.due{margin-top:auto;display:flex;gap:16px;align-items:center;font-size:36px}
+.due i{width:48px;height:48px;border-radius:8px;background:var(--night)}.due i.o{background:var(--sun)}.due span{margin-left:auto}
+/* og */
+#og{height:630px;background:linear-gradient(#0b1730 0 30%,#1d3a66 70%,#7d8fa3 92%,#ffcf73);color:#fff;padding:72px}
+#og h1{font-size:96px;line-height:96px;margin:0;max-width:1000px}
+#og p{margin-top:32px;font-size:34px;line-height:48px;color:#d5dfec}
+#og .sun{position:absolute;right:120px;bottom:-110px;width:280px;height:280px;border-radius:50%;background:var(--sun)}
+#og .hill{position:absolute;left:0;bottom:0}
+</style></head><body>
+<div class="c" id="paperly"><div class="top"><b>Paperly</b><span>Excursion form</span></div>
+<h1>Year 5 visit the aquarium</h1>
+<div class="rows">
+<div class="row"><span class="tick"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="M4 12.5 10 18 20 6"/></svg></span>Risk assessment<em>Teacher</em></div>
+<div class="row"><span class="tick"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="M4 12.5 10 18 20 6"/></svg></span>Approval<em>Leadership</em></div>
+<div class="row"><span class="tick wait"></span><span class="sig">Consent and medical details</span><em><svg width="250" height="72" viewBox="0 0 250 72" fill="none" stroke="#0b1730" stroke-width="5" stroke-linecap="round"><path d="M8 48C30 6 46 4 42 30S20 68 34 58 66 22 74 30s-14 28 0 24 22-28 32-24-10 26 6 22 20-40 34-42-16 44 0 42 26-20 40-20 6 14 18 12 22-8 36-14"/></svg></em></div>
+</div></div>
+<div class="c" id="megathy"><div class="top"><b>Megathy</b><span>Delivery slots</span></div>
+<div class="slots"><i class="x">9–10</i><i class="x">10–11</i><i>11–12</i><i>12–1</i><i>1–2</i><i class="s">4–5</i><i>5–6</i><i class="x">6–7</i></div>
+<svg style="margin-top:auto" width="1056" height="330" viewBox="0 0 1056 330" fill="none"><path d="M28 60H330Q380 60 380 110V150Q380 200 430 200H690Q740 200 740 150V120Q740 70 790 70H1020" stroke="#2c4468" stroke-width="12"/><path d="M28 60H330Q380 60 380 110V150Q380 200 430 200H640" stroke="#ffb224" stroke-width="12"/><g fill="#16294a" stroke="#ffb224" stroke-width="10"><circle cx="28" cy="60" r="22"/><circle cx="380" cy="130" r="22"/></g><circle cx="648" cy="200" r="34" fill="#ffb224"/><circle cx="1022" cy="70" r="22" fill="#16294a" stroke="#a9b8ce" stroke-width="10"/><g font-family="Mona Sans" font-size="34" font-weight="550" fill="#fff"><text x="0" y="140">Store</text><text x="420" y="130">Collector</text><text x="600" y="290">Driver</text><text x="950" y="150">Door</text></g></svg></div>
+<div class="c" id="zimdle"><div class="top"><b>Zimdle</b><span>Private feedback</span></div>
+<div class="score"><b>78</b><span>out of 100<br>this month</span></div>
+<svg style="margin-top:auto" width="1056" height="360" viewBox="0 0 1056 360"><g fill="#c5d3e3"><rect y="200" width="72" height="160"/><rect x="98" y="170" width="72" height="190"/><rect x="196" y="220" width="72" height="140"/><rect x="294" y="150" width="72" height="210"/><rect x="392" y="180" width="72" height="180"/><rect x="490" y="120" width="72" height="240"/><rect x="588" y="140" width="72" height="220"/><rect x="686" y="90" width="72" height="270"/><rect x="784" y="110" width="72" height="250"/><rect x="882" y="60" width="72" height="300"/></g><rect x="980" y="20" width="76" height="340" fill="#ffb224"/><rect y="354" width="1056" height="6" fill="#0b1730"/></svg></div>
+<div class="c" id="exception"><div class="top"><b>Exception Tracker</b><span>1 issue, 23 events</span></div>
+<svg style="margin-top:56px" width="1056" height="200" viewBox="0 0 1056 200" fill="#2c4468"><rect y="170" width="56" height="30"/><rect x="80" y="180" width="56" height="20"/><rect x="160" y="160" width="56" height="40"/><rect x="240" y="176" width="56" height="24"/><rect x="320" y="184" width="56" height="16"/><rect x="400" y="150" width="56" height="50"/><rect x="480" y="172" width="56" height="28"/><rect x="560" y="0" width="56" height="200" fill="#ffb224"/><rect x="640" y="60" width="56" height="140" fill="#ffb224"/><rect x="720" y="150" width="56" height="50"/><rect x="800" y="180" width="56" height="20"/><rect x="880" y="184" width="56" height="16"/><rect x="960" y="176" width="56" height="24"/></svg>
+<div class="trace"><div><b>Call to a member function on null</b></div><div class="hit"><b>InvoiceController.php</b> line 84</div><div>BillingService.php line 212</div><div>Pipeline.php line 170</div><div>Kernel.php line 141</div></div></div>
+<div class="c" id="resident"><div class="top"><b>Resident App</b><span style="color:#0b1730">Notice board</span></div>
+<div class="notice"><h1>Water off in Wing B,<br>10 to 12</h1><p>Tank cleaning. Please store water before 10.</p></div>
+<div class="due">Maintenance <i></i><i></i><i></i><i></i><i></i><i class="o"></i><span>1 due</span></div></div>
+<div class="c" id="og"><h1>I build digital things that work.</h1><p>Jay Kaneriya, senior full-stack developer</p><div class="sun"></div><svg class="hill" width="1200" height="110" viewBox="0 0 1200 110"><path d="M0 60C200 0 420 90 640 60S1000 10 1200 70V110H0Z" fill="#0b1730"/></svg></div>
+<script>document.getElementById(new URLSearchParams(location.search).get('c')||'paperly').classList.add('on')</script>
+</body></html>

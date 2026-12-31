@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!-- Source for assets/screens/*.webp. Open screens.html?c=paperly-forms at 1200x800, screenshot, export. Sample data only. -->
+<html lang="en"><head><meta charset="utf-8"><title>Screens</title>
+<style>
+@font-face{font-family:"Mona Sans";src:url(../../assets/fonts/mona-sans-latin.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%}
+:root{--night:#0b1730;--night2:#16294a;--line:#2c4468;--sky:#edf2f7;--mist:#c5d3e3;--slate:#4a5b75;--sun:#ffb224}
+*{box-sizing:border-box;margin:0}
+body{width:1200px;font:550 26px/32px "Mona Sans";color:var(--night)}
+.s{display:none;width:1200px;height:800px;background:#fff;overflow:hidden}.s.on{display:grid}
+h1{font-size:40px;line-height:48px;font-weight:750;font-stretch:110%;letter-spacing:-.5px}
+h2{font-size:26px;line-height:32px;font-weight:700}
+small{font-size:24px;line-height:32px;color:var(--slate);font-weight:500}
+.p{padding:48px}.sky{background:var(--sky)}.dark{background:var(--night);color:#fff}.dark small{color:#b4c3d8}
+.row{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.sunb{background:var(--sun);color:var(--night);border-radius:12px;padding:16px 24px;font-weight:700;text-align:center}
+.box{border:3px solid var(--mist);border-radius:12px;padding:16px 24px;background:#fff}
+.stack{display:grid;gap:16px;align-content:start}
+.tick{width:40px;height:40px;border-radius:50%;background:var(--night);flex:none;display:grid;place-items:center}
+.tick.w{background:var(--sun)}.tick.o{background:none;border:4px solid var(--mist)}
+.tr{display:grid;align-items:center;height:88px;border-top:3px solid var(--mist)}
+.dark .tr{border-color:var(--line)}
+.bar{height:20px;border-radius:10px;background:var(--mist);overflow:hidden}.bar i{display:block;height:100%;background:var(--night)}
+#paperly-forms{grid-template-columns:1fr 400px}
+#megathy-slots{grid-template-columns:1fr 440px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.slots .box{text-align:center;padding:24px 0;font-weight:650}.slots .no{color:#8696ad;text-decoration:line-through}.slots .yes{background:var(--sun);border-color:var(--sun);font-weight:750}
+#zimdle-chart{grid-template-rows:auto 1fr}
+#resident-mobile{grid-template-columns:1fr 432px}
+.dark .phone small{color:var(--slate)}
+.phone{width:336px;height:688px;margin:56px 48px;border:12px solid #fff;border-radius:48px;background:var(--sky);color:var(--night);padding:32px 24px;overflow:hidden}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="t" viewBox="0 0 24 24"><path d="M4 12.5 10 18 20 6" fill="none" stroke="#fff" stroke-width="4"/></symbol></svg>
+
+<div class="s" id="paperly-forms"><div class="p stack" style="gap:20px"><small>Form builder</small><h1>Excursion consent</h1>
+<div><h2 style="margin:8px 0">Student</h2><div class="box row"><span>Full name</span><small>Short text</small></div></div>
+<div class="box row"><span>Year level</span><small>Dropdown</small></div>
+<div><h2 style="margin:8px 0">Medical</h2><div class="box row" style="border-color:var(--night)"><span>Any allergies?</span><small>Yes / No</small></div>
+<div class="row" style="margin:16px 0 0 48px"><div class="box row" style="flex:1;border-style:dashed"><span>Describe them</span><small>Only if yes</small></div></div></div>
+<div class="box row"><span>Parent signature</span><small>Signature</small></div></div>
+<div class="p sky stack" style="gap:0"><h2 style="margin-bottom:40px">Approval path</h2>
+<div style="position:relative;display:grid;gap:56px"><i style="position:absolute;left:18px;top:16px;bottom:40px;width:4px;background:var(--mist)"></i>
+<div class="row" style="justify-content:start;position:relative"><span class="tick"><svg width="24" height="24"><use href="#t"/></svg></span><div>Teacher<br><small>Submitted</small></div></div>
+<div class="row" style="justify-content:start;position:relative"><span class="tick"><svg width="24" height="24"><use href="#t"/></svg></span><div>Leadership<br><small>Approved</small></div></div>
+<div class="row" style="justify-content:start;position:relative"><span class="tick w"></span><div>Parents<br><small>Waiting for consent</small></div></div>
+<div class="row" style="justify-content:start;position:relative"><span class="tick o" style="background:var(--sky)"></span><div>Ready to go<br><small>Not yet</small></div></div></div></div></div>
+
+<div class="s" id="megathy-slots"><div class="p stack" style="gap:32px"><div><small>Checkout</small><h1>Choose a delivery slot</h1></div>
+<div class="row" style="justify-content:start"><span class="box" style="background:var(--night);color:#fff;border-color:var(--night)">Today</span><span class="box">Tomorrow</span><span class="box">Friday</span></div>
+<div class="slots"><div class="box no">9–10</div><div class="box no">10–11</div><div class="box">11–12</div><div class="box">12–1</div><div class="box">1–2</div><div class="box yes">4–5</div><div class="box">5–6</div><div class="box no">6–7</div><div class="box">7–8</div></div>
+<small>Crossed-out slots are full.</small></div>
+<div class="p dark" style="display:flex;flex-direction:column;gap:24px"><h2>Pay with</h2><div class="box row" style="background:var(--night2);border-color:var(--sun)"><span>Card</span><small>Payfort</small></div><div class="box row" style="background:none;border-color:var(--line)"><span>Cash</span><small>On delivery</small></div>
+<div style="margin-top:auto"><div class="row tr" style="display:flex"><small>Items</small><span>SAR 142</span></div><div class="row tr" style="display:flex"><small>Rewards</small><span>− SAR 12</span></div><div class="row tr" style="display:flex"><b>Total</b><b style="font-size:40px">SAR 130</b></div></div><div class="sunb">Place order</div></div></div>
+
+<div class="s" id="megathy-catalog"><div class="p"><div class="row" style="margin-bottom:32px"><div><small>Admin</small><h1>Catalogue</h1></div><span class="sunb">Add product</span></div>
+<div class="row" style="justify-content:start;margin-bottom:32px"><span class="box" style="background:var(--night);color:#fff;border-color:var(--night)">Groceries</span><span class="box">Restaurants</span></div>
+<style>#megathy-catalog .tr{grid-template-columns:4fr 3fr 2fr 2fr}</style>
+<div class="tr" style="border:0;height:56px"><small>Product</small><small>Store</small><small>Price</small><small>Stock</small></div>
+<div class="tr"><b>Basmati rice, 5 kg</b><span>Store A</span><span>SAR 42</span><span>In stock</span></div>
+<div class="tr"><b>Fresh milk, 2 L</b><span>Store A</span><span>SAR 11</span><span>In stock</span></div>
+<div class="tr"><b>Medjool dates, 1 kg</b><span>Store B</span><span>SAR 35</span><span><mark style="background:var(--sun);border-radius:8px;padding:4px 12px">Low</mark></span></div>
+<div class="tr"><b>Olive oil, 1 L</b><span>Store B</span><span>SAR 29</span><span>In stock</span></div>
+<div class="tr"><b>Bottled water, 12</b><span>Store C</span><span>SAR 14</span><span>In stock</span></div></div></div>
+
+<div class="s" id="zimdle-chart"><div class="p row" style="padding-bottom:0"><div><small>Private to you</small><h1>How customers scored you</h1></div><span class="box">Last 6 months</span></div>
+<div class="p" style="display:grid;grid-template-columns:1fr 1fr;gap:64px"><div><h2>Overall score</h2>
+<svg width="520" height="420" viewBox="0 0 520 420" style="margin-top:32px" font-family="Mona Sans" font-size="24" font-weight="550" fill="#4a5b75"><g stroke="#c5d3e3" stroke-width="3"><path d="M0 60H520M0 200H520M0 340H520"/></g><path d="M20 268 116 236 212 252 308 180 404 196 500 128" fill="none" stroke="#0b1730" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="496" cy="130" r="18" fill="#ffb224"/><text x="450" y="96" font-size="40" font-weight="750" fill="#0b1730">78</text><g><text x="0" y="390">Jan</text><text x="92" y="390">Feb</text><text x="188" y="390">Mar</text><text x="288" y="390">Apr</text><text x="380" y="390">May</text><text x="474" y="390">Jun</text></g></svg></div>
+<div class="stack" style="gap:32px"><h2>By criteria</h2><style>#zimdle-chart .c{display:grid;gap:12px}</style>
+<div class="c"><div class="row"><span>Service</span><b>86</b></div><div class="bar"><i style="width:86%"></i></div></div>
+<div class="c"><div class="row"><span>Quality</span><b>82</b></div><div class="bar"><i style="width:82%"></i></div></div>
+<div class="c"><div class="row"><span>Value</span><b>77</b></div><div class="bar"><i style="width:77%"></i></div></div>
+<div class="c"><div class="row"><span>Waiting time</span><b>54</b></div><div class="bar"><i style="width:54%;background:var(--sun)"></i></div></div>
+<div class="sunb" style="text-align:left">Waiting time is low. SMS sent.</div></div></div></div>
+
+<div class="s dark" id="exception-chart"><div class="p"><div class="row"><div><small>Last 24 hours</small><h1>Unresolved issues</h1></div><span class="box" style="background:none;border-color:var(--line)">Production</span></div>
+<svg width="1104" height="208" viewBox="0 0 1104 208" style="margin:32px 0" fill="#2c4468"><g id="b"></g></svg>
+<style>#exception-chart .tr{grid-template-columns:1fr 160px 170px;height:100px}</style>
+<div class="tr" style="border:0;height:48px"><small>Issue</small><small>Events</small><small>Severity</small></div>
+<div class="tr"><div><b>Call to a member function on null</b><br><small>InvoiceController.php, line 84</small></div><b>23</b><span class="sunb" style="padding:8px 0">Critical</span></div>
+<div class="tr"><div><b>Payment webhook timed out</b><br><small>StripeWebhookJob.php, line 41</small></div><b>9</b><span>High</span></div>
+<div class="tr"><div><b>Undefined array key “region”</b><br><small>ReportBuilder.php, line 130</small></div><b>4</b><span>Low</span></div></div></div>
+
+<div class="s dark" id="resident-mobile"><div class="p"><small>Society admin</small><h1>Maintenance requests</h1>
+<style>#resident-mobile .tr{grid-template-columns:1fr 190px;height:112px}</style>
+<div style="margin-top:40px"><div class="tr"><div><b>Lift stuck on floor 3</b><br><small>Wing A, assigned to Ravi</small></div><span class="sunb" style="padding:8px 0">In progress</span></div>
+<div class="tr"><div><b>Tap leaking</b><br><small>Flat B-204, not assigned</small></div><span>Open</span></div>
+<div class="tr"><div><b>Parking light out</b><br><small>Basement, assigned to Meera</small></div><span>Assigned</span></div>
+<div class="tr"><div><b>Gate intercom</b><br><small>Main gate, done today</small></div><span>Resolved</span></div></div></div>
+<div><div class="phone stack" style="gap:20px"><div><small>Flat B-204</small><h2 style="font-size:32px;line-height:40px">Good morning</h2></div>
+<div class="sunb" style="text-align:left;padding:20px">Water off<br>10 to 12</div>
+<div class="box" style="padding:16px 20px"><b>Visitor pass</b><svg width="112" height="112" viewBox="0 0 7 7" style="margin-top:12px" fill="#0b1730" shape-rendering="crispEdges"><path d="M0 0h3v3H0zM4 0h1v1H4zM6 0h1v2H6zM0 4h1v1H0zM2 4h2v1H2zM5 3h1v2H5zM0 6h2v1H0zM3 6h1v1H3zM5 6h2v1H5zM3 2h1v1H3z"/><path d="M1 1h1v1H1z" fill="#fff"/></svg></div>
+<div class="box row" style="padding:16px 20px"><span>Dues</span><b>₹2,400</b></div></div></div></div>
+<script>
+document.getElementById('b').innerHTML=[24,18,30,22,14,20,28,16,24,34,20,18,26,40,208,150,72,36,24,20,28,18,22,16].map((h,i)=>`<rect x="${i*46}" y="${208-h}" width="32" height="${h}"${h>70?' fill="#ffb224"':''}/>`).join('');
+document.getElementById(new URLSearchParams(location.search).get('c')||'paperly-forms').classList.add('on');
+</script></body></html>

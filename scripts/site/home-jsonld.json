@@ -1,0 +1,71 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "https://jaykaneriya.github.io/#person",
+    "name": "Jay Kaneriya",
+    "jobTitle": "Senior Full-Stack Developer",
+    "url": "https://jaykaneriya.github.io/",
+    "image": "https://jaykaneriya.github.io/og-image.jpg",
+    "email": "mailto:jay.kaneriya8@gmail.com",
+    "telephone": "+918530078687",
+    "sameAs": [
+      "https://www.linkedin.com/in/jaykaneriya/",
+      "https://github.com/JayKaneriya"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Rajkot",
+      "addressRegion": "Gujarat",
+      "addressCountry": "IN"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Gujarat Technological University"
+    },
+    "knowsAbout": [
+      "Web application development",
+      "SaaS",
+      "Mobile apps",
+      "REST API design",
+      "Payment integrations",
+      "Workflow automation",
+      "System architecture",
+      "Laravel",
+      "PHP",
+      "Vue.js",
+      "React",
+      "React Native",
+      "MySQL"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://jaykaneriya.github.io/#website",
+    "name": "Jay Kaneriya",
+    "url": "https://jaykaneriya.github.io/",
+    "description": "Portfolio of Jay Kaneriya, senior full-stack developer.",
+    "publisher": {
+      "@id": "https://jaykaneriya.github.io/#person"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": "https://jaykaneriya.github.io/#service",
+    "name": "LogBold Technologies",
+    "url": "https://jaykaneriya.github.io/services.html",
+    "image": "https://jaykaneriya.github.io/og-image.jpg",
+    "description": "Websites, online shops, ERP, web and mobile apps, integrations and AI automation, built the way the client wants.",
+    "areaServed": "Worldwide",
+    "availableLanguage": [
+      "en",
+      "hi",
+      "gu"
+    ],
+    "provider": {
+      "@id": "https://jaykaneriya.github.io/#person"
+    }
+  }
+]

@@ -1,0 +1,139 @@
+<!--json
+{
+  "name": "Resident App",
+  "art": "resident",
+  "artAlt": "Illustration of a housing society notice board",
+  "next": [
+    "Paperly",
+    "paperly.html"
+  ],
+  "title": "Resident App Case Study | Jay Kaneriya",
+  "description": "How Jay Kaneriya built Resident App, a multi-tenant housing society platform covering notices, maintenance, visitors and billing across web and Expo mobile.",
+  "summary": "My own housing society platform: notices, maintenance, visitors and billing on web and mobile.",
+  "crumbs": [
+    [
+      "Projects",
+      "projects.html"
+    ],
+    [
+      "Resident App",
+      "case-studies/resident-app.html"
+    ]
+  ],
+  "facts": [
+    [
+      "Type",
+      "Independent project, in progress. No live deployment."
+    ],
+    [
+      "Clients",
+      "Admin web, resident web and an Expo mobile app"
+    ],
+    [
+      "Stack",
+      "Laravel 11, Inertia, React, Expo, Razorpay, Stripe"
+    ]
+  ],
+  "cta": {
+    "title": "Need an app and the backend behind it?",
+    "text": "I can build both sides, so they fit together.",
+    "primary": [
+      "Discuss a mobile app",
+      "contact.html?type=mobile"
+    ],
+    "secondary": [
+      "See client work",
+      "projects.html"
+    ]
+  }
+}
+-->
+    <section id="context">
+      <h2>Overview</h2>
+      <p>Resident App is an independent <strong>multi-tenant society management platform</strong>, replacing WhatsApp groups and paper registers with structured notices, maintenance requests, visitor flows, amenity booking and billing for residents, guards and society admins. It is in progress and has no commercial adoption to claim.</p>
+    </section>
+
+    <section id="project-context">
+      <h2>Project context</h2>
+      <p>The codebase is <strong>Laravel 11</strong> with Inertia/React web panels, Sanctum APIs, <code>stancl/tenancy</code>, Stripe Cashier + Razorpay, Spatie permissions and an Expo React Native mobile app for residents and guards.</p>
+    </section>
+
+    <section id="responsibility">
+      <h2>My role</h2>
+      <ul>
+        <li>Owned the full product surface: domain modeling, Laravel APIs, Inertia/React admin &amp; resident panels and Expo mobile.</li>
+        <li>Built <strong>resident workflows</strong> for notices, maintenance/complaints, amenity slots, invoices and AI support Q&amp;A.</li>
+        <li>Shipped <strong>ops tooling</strong> for society staff: assignment, status updates, visitor QR scanning, SOS alerts and audit logging.</li>
+        <li>Implemented <strong>multi-tenancy</strong>, role permissions, notification routing (push → SMS → email) and payment integrations.</li>
+        <li>Added enterprise-leaning foundations: SAML SSO config hooks, workflow engine, late-fee jobs and global search.</li>
+      </ul>
+    </section>
+
+    <section id="challenges">
+      <h2>Technical challenges</h2>
+      <ul>
+        <li>Replacing group chats with structured notices and request tracking that non-technical users will actually use.</li>
+        <li>Keeping resident, guard and admin experiences role-appropriate across web and mobile.</li>
+        <li>Hardening multi-tenant isolation, PII handling and payment/billing correctness for high-trust society ops.</li>
+      </ul>
+    </section>
+
+    <section id="solution">
+      <h2>What I built</h2>
+      <h3>Backend</h3>
+      <p>Tenant-scoped societies with clear roles, queued notifications and payment rails, so community ops stay auditable and mobile-first.</p>
+      <h3>React Native / Expo</h3>
+      <p>Expo React Native apps for residents and guards, with camera QR, notifications and parity for resident-facing workflows.</p>
+      <h3>Payments</h3>
+      <p>Invoices, late fees, Razorpay and Stripe payment flows for society billing.</p>
+      <h3>Authentication and permissions</h3>
+      <p>Role-appropriate experiences across admin web, resident web and mobile, with Spatie permissions and tenant isolation.</p>
+
+      <figure class="shot">
+        <img src="{{root}}assets/screens/resident-mobile.webp" alt="Admin list of maintenance requests beside the resident mobile app showing a notice, visitor pass and dues" width="1200" height="800" loading="lazy">
+        <figcaption>The admin panel and the resident’s phone. Redrawn with sample data, not a live deployment.</figcaption>
+      </figure>
+
+      <h3>Society loop</h3>
+      <ol class="flow" aria-label="Request loop">
+        <li><b>Request</b><span>A resident raises it</span></li>
+        <li><b>Assign</b><span>Admin picks who handles it</span></li>
+        <li><b>Resolve</b><span>Staff update the status</span></li>
+        <li><b>Notify</b><span>Push first, then SMS, then email</span></li>
+      </ol>
+      <p class="diagram-cap">A request goes from the resident to staff and back again.</p>
+
+      <h3>Capability map</h3>
+      <div class="cap-grid">
+        <div class="cap"><b>Community feed</b><span>Notices, urgent broadcasts and member profiles</span></div>
+        <div class="cap"><b>Maintenance</b><span>Complaints / requests with assignment and status</span></div>
+        <div class="cap"><b>Gate &amp; amenities</b><span>Visitor QR, SOS alerts, amenity slot booking</span></div>
+        <div class="cap"><b>Billing</b><span>Invoices, late fees, Razorpay / Stripe payment flows</span></div>
+      </div>
+
+      <h3>How it fits together</h3>
+      <div class="arch" role="group" aria-label="Resident App architecture">
+        <div><p>Who uses it</p><ul><li>Admin web</li><li>Resident web</li><li>Expo app for residents and guards</li></ul></div>
+        <div class="core"><p>Core</p><ul><li>Laravel 11 APIs, separate data per society</li></ul></div>
+        <div><p>Connected to</p><ul><li>MySQL</li><li>Razorpay and Stripe</li><li>Push, SMS and email</li></ul></div>
+      </div>
+      <p class="diagram-cap">Three clients share one Laravel core.</p>
+    </section>
+
+    <section id="outcomes">
+      <h2>Results</h2>
+      <p>A personal PropTech SaaS delivered across <strong>three client surfaces</strong> (admin web, resident web and Expo mobile) showing real-world domain modeling for roles, tenancy, payments and community operations. It is in progress, so no adoption metrics are claimed.</p>
+      <ul>
+        <li>Three client surfaces shipped in the current codebase (admin web, resident web, Expo mobile).</li>
+        <li>Multi-tenant society ops covering notices, maintenance, visitors and billing.</li>
+      </ul>
+    </section>
+
+    <section id="technology">
+      <h2>Technology</h2>
+      <ul>
+        <li><strong>Stack:</strong> Laravel 11, Inertia.js / React, Sanctum, MySQL, stancl/tenancy, Spatie Permission</li>
+        <li><strong>Mobile:</strong> Expo / React Native (resident &amp; guard), camera QR, notifications</li>
+        <li><strong>Integrations:</strong> Razorpay, Stripe Cashier, OpenAI (receipt OCR / AI support), DomPDF / Excel exports</li>
+      </ul>
+    </section>

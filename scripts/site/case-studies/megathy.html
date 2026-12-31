@@ -1,0 +1,169 @@
+<!--json
+{
+  "name": "Megathy",
+  "art": "megathy",
+  "artAlt": "Illustration of Megathy delivery slots and a store-to-door route",
+  "next": [
+    "Zimdle",
+    "zimdle.html"
+  ],
+  "title": "Megathy Case Study: Laravel Delivery Platform | Jay Kaneriya",
+  "description": "How Jay Kaneriya built Megathy's multi-vendor grocery and food delivery platform, Laravel APIs, Vue admin, Payfort payments, scheduled slots and live chat.",
+  "summary": "Grocery and restaurant delivery for Eastern Saudi Arabia, run from one Laravel core.",
+  "crumbs": [
+    [
+      "Projects",
+      "projects.html"
+    ],
+    [
+      "Megathy",
+      "case-studies/megathy.html"
+    ]
+  ],
+  "facts": [
+    [
+      "Role",
+      "Full-stack developer"
+    ],
+    [
+      "Users",
+      "Customers, collectors, dispatchers, drivers and admins"
+    ],
+    [
+      "Scope",
+      "Laravel APIs and admin. The iOS and Android apps use these APIs; I did not build them in React Native."
+    ],
+    [
+      "Stack",
+      "Laravel 6, Vue.js, MySQL, Payfort, FCM, Pushwoosh, Twilio"
+    ]
+  ],
+  "links": [
+    [
+      "iOS app",
+      "https://apps.apple.com/us/app/megathy-%D9%85%D9%82%D8%A7%D8%B6%D9%8A/id1227682497"
+    ],
+    [
+      "Android app",
+      "https://mk-dy-megathy.en.softonic.com/android"
+    ]
+  ],
+  "cta": {
+    "title": "Need APIs behind a mobile app?",
+    "text": "Checkout, scheduling, push notifications and staff roles, all from one backend.",
+    "primary": [
+      "Discuss an API project",
+      "contact.html?type=api"
+    ],
+    "secondary": [
+      "Discuss a full-time role",
+      "contact.html?type=fulltime"
+    ]
+  }
+}
+-->
+    <section id="problem">
+      <h2>Overview</h2>
+      <p>Megathy needed one operations core for grocery stores and restaurants in Eastern Saudi Arabia, not a pair of disconnected apps. Customers browse catalogues, book delivery slots, pay by cash or card, track drivers, redeem rewards and chat with support. Ops staff assign collectors and drivers behind the scenes, while companion iOS and Android apps stay in sync with the same backend.</p>
+    </section>
+
+    <section id="project-context">
+      <h2>Project context</h2>
+      <p>The codebase is a <strong>Laravel 6</strong> backend with Vue/jQuery/Bootstrap admin and storefront surfaces, JSON APIs for mobile clients, Payfort payments, FCM/Pushwoosh push and Twilio verification.</p>
+    </section>
+
+    <section id="contribution">
+      <h2>My role</h2>
+      <p>As full-stack developer I owned end-to-end delivery across backend, admin tooling and client APIs used by the production apps.</p>
+      <ul>
+        <li>Built <strong>Laravel APIs and admin</strong> for catalogue, carts, orders, schedule sessions, rewards and chat.</li>
+        <li>Shipped a <strong>multi-store grocery model</strong> (cities, areas, stores, categories, products, favourites, coupons) plus <strong>restaurant / food</strong> ordering with add-ons and open hours.</li>
+        <li>Implemented <strong>ops roles</strong>: collector picking, dispatcher assignment of collectors/drivers, driver location updates and status changes.</li>
+        <li>Integrated <strong>Payfort</strong> card flows, dual/cash payment handling, reward history, OTP/SMS via Twilio and mobile push via FCM / Pushwoosh.</li>
+        <li>Delivered admin reporting surfaces with Datatables, Excel exports, DomPDF invoices and Spatie roles/permissions.</li>
+      </ul>
+    </section>
+
+    <section id="challenges">
+      <h2>Technical challenges</h2>
+      <h3>Multi-store catalogue</h3>
+      <p>Grocery stores and restaurants share one catalogue surface but not the same fulfilment rules. Stocked SKUs, categories and coupons sit beside restaurant add-ons, open hours and food-only carts. The Laravel core had to keep cities, areas, stores and restaurants consistent without splitting into two products.</p>
+      <h3>Scheduled slots and Payfort checkout</h3>
+      <p>Delivery sessions must book, expire and convert into live orders through cron/queue work, while checkout supports cash, card and dual payment plus rewards. Payfort transactions, coupons and reward history had to stay consistent when a scheduled slot became a collector assignment.</p>
+      <h3>Live chat and multi-role ops</h3>
+      <p>Customer, collector, dispatcher and driver flows all mutate the same order. Live chat, FCM/Pushwoosh and Twilio OTP had to stay attached to that lifecycle so support and field staff were looking at the same status as the customer app.</p>
+    </section>
+
+    <section id="solution">
+      <h2>What I built</h2>
+      <h3>Backend</h3>
+      <p>A role-separated API surface on Laravel: customer endpoints for catalogue, slots, checkout, schedule orders, rewards and chat; collector and dispatcher endpoints for pick/assign; driver endpoints for location and delivery status; admin web for day-to-day operations.</p>
+      <h3>Payments</h3>
+      <p>Payfort card flows, dual/cash payment handling and reward history stay consistent when a scheduled slot becomes a collector assignment.</p>
+      <h3>Background jobs</h3>
+      <p>Delivery sessions book, expire and convert into live orders through cron/queue work.</p>
+      <h3>Performance</h3>
+      <p>Admin reporting uses server-side DataTables with Excel exports and DomPDF invoices rather than loading full tables in the browser.</p>
+
+      <h3>Order lifecycle</h3>
+      <ol class="flow" aria-label="Order lifecycle">
+        <li><b>Browse</b><span>Groceries or restaurants</span></li>
+        <li><b>Book a slot</b><span>Pay by Payfort card or cash</span></li>
+        <li><b>Collect</b><span>A collector picks the order</span></li>
+        <li><b>Dispatch</b><span>A driver is assigned</span></li>
+        <li><b>Deliver</b><span>Tracked to the door</span></li>
+      </ol>
+      <p class="diagram-cap">One order, handed from customer to collector to driver.</p>
+
+      <h3>Capability map</h3>
+      <div class="cap-grid">
+        <div class="cap"><b>Catalogue</b><span>Stores, restaurants, categories, products, banners, favourites, product suggestions</span></div>
+        <div class="cap"><b>Scheduling</b><span>Order time sessions, store slot times, schedule orders converted by jobs</span></div>
+        <div class="cap"><b>Payments &amp; loyalty</b><span>Payfort transactions, dual payment, coupons, reward histories</span></div>
+        <div class="cap"><b>Realtime ops</b><span>Driver location, chat, FCM/Pushwoosh push, Twilio OTP/SMS</span></div>
+      </div>
+
+      <figure class="shot">
+        <img src="{{root}}assets/screens/megathy-slots.webp" alt="Checkout screen with delivery slots, card or cash payment, a rewards discount and a total" width="1200" height="800" loading="lazy">
+        <figcaption>Choosing a slot and paying, with rewards taken off the total. Redrawn with sample data.</figcaption>
+      </figure>
+    </section>
+
+    <section id="architecture">
+      <h2>Architecture</h2>
+      
+      <div class="arch" role="group" aria-label="Megathy architecture">
+        <div><p>Who uses it</p><ul><li>Customer apps</li><li>Collector app</li><li>Dispatcher</li><li>Driver app</li></ul></div>
+        <div class="core"><p>Core</p><ul><li>Laravel 6 API and admin</li></ul></div>
+        <div><p>Connected to</p><ul><li>MySQL</li><li>Payfort</li><li>FCM and Pushwoosh</li><li>Twilio</li></ul></div>
+      </div>
+      <p class="diagram-cap">Every role works on the same order through one Laravel core.</p></section>
+
+    <section id="integrations">
+      <h2>Integrations and infrastructure</h2>
+      <p>Payfort handles card checkout; FCM and Pushwoosh push order and driver updates; Twilio covers OTP/SMS; Spatie roles/permissions gate admin ops. Companion iOS and Android apps consume the same JSON APIs.</p>
+    </section>
+
+    <section id="outcomes">
+      <h2>Results</h2>
+      <p>Delivered a production multi-vendor delivery stack with <strong>5 role-specific workflows</strong> (customer, collector, driver, dispatcher, admin) spanning catalogue, scheduling, payments, loyalty, chat and operations APIs, plus companion <strong>iOS and Android</strong> apps for Eastern Saudi Arabia.</p>
+      <ul>
+        <li>One Laravel core powering live grocery and restaurant ordering across multiple vendor stores.</li>
+        <li>Companion iOS and Android apps published for Eastern Saudi Arabia (App Store listing + Android distribution).</li>
+        <li>Role-separated APIs covering customer, collector, dispatcher, driver and admin flows.</li>
+      </ul>
+      <figure class="shot">
+        <img src="{{root}}assets/screens/megathy-catalog.webp" alt="Admin catalogue listing products with their store, price and stock" width="1200" height="800" loading="lazy">
+        <figcaption>The admin catalogue across several stores. Redrawn with sample data.</figcaption>
+      </figure>
+    </section>
+
+    <section id="technology">
+      <h2>Technology</h2>
+      <ul>
+        <li><strong>Backend / admin:</strong> Laravel 6, MySQL, JSON APIs, Vue.js, jQuery, Bootstrap, Laravel Mix, Spatie permissions, Swagger</li>
+        <li><strong>Integrations:</strong> Payfort, FCM, Pushwoosh, Twilio, DomPDF, Maatwebsite Excel, Datatables</li>
+        <li><strong>Domain:</strong> multi-store grocery, restaurants, schedule sessions, collectors, dispatchers, drivers, rewards, live chat</li>
+        <li><strong>Clients:</strong> production web storefront plus iOS/Android companion apps</li>
+      </ul>
+    </section>

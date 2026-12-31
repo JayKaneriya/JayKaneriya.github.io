@@ -1,0 +1,149 @@
+<!--json
+{
+  "name": "Zimdle",
+  "art": "zimdle",
+  "artAlt": "Illustration of a Zimdle private feedback score and trend",
+  "next": [
+    "Exception Tracker",
+    "exception-tracker.html"
+  ],
+  "title": "Zimdle Case Study: Laravel Feedback SaaS | Jay Kaneriya",
+  "description": "How Jay Kaneriya built Zimdle's private feedback SaaS, AJAX charts, Stripe subscription plans, PDF reports and Twilio alerts for business owners.",
+  "summary": "Private customer feedback for business owners, with charts, reports and alerts.",
+  "crumbs": [
+    [
+      "Projects",
+      "projects.html"
+    ],
+    [
+      "Zimdle",
+      "case-studies/zimdle.html"
+    ]
+  ],
+  "facts": [
+    [
+      "Role",
+      "Full-stack developer"
+    ],
+    [
+      "Product",
+      "Subscription SaaS, still useful evidence for legacy Laravel work"
+    ],
+    [
+      "Billing",
+      "Stripe plans: subscribe, change, resume and cancel"
+    ],
+    [
+      "Stack",
+      "Laravel 5.3, Stripe Cashier, JavaScript, Twilio, DomPDF"
+    ]
+  ],
+  "links": [
+    [
+      "zimdle.com",
+      "https://zimdle.com/"
+    ]
+  ],
+  "cta": {
+    "title": "Running an older product?",
+    "text": "I can add features, fix billing and modernise it without a rewrite.",
+    "primary": [
+      "Discuss your software",
+      "contact.html?type=existing"
+    ],
+    "secondary": [
+      "Discuss a full-time role",
+      "contact.html?type=fulltime"
+    ]
+  }
+}
+-->
+    <section id="problem">
+      <h2>Overview</h2>
+      <p>Public review sites give owners delayed, unfiltered signal. Zimdle needed structured <strong>private</strong> customer feedback and performance monitoring so owners could act on trends without waiting for social-media blowback.</p>
+    </section>
+
+    <section id="project-context">
+      <h2>Project context</h2>
+      <p>The codebase is <strong>Laravel 5.3</strong> with Stripe Cashier subscriptions, AJAX dashboard charts, DomPDF reports, Twilio SMS alerts, criteria/templates and enterprise comparison tools.</p>
+    </section>
+
+    <section id="contribution">
+      <h2>My role</h2>
+      <ul>
+        <li>Built a <strong>structured private feedback workflow</strong> that routes responses to the business owner and representatives.</li>
+        <li>Implemented dashboard analytics: feedback history, criteria averages, time-period charts and competition/benchmark charts.</li>
+        <li>Added <strong>PDF reports</strong>, email/SMS alerts for low averages, and scheduled report jobs.</li>
+        <li>Shipped <strong>Stripe subscription</strong> plans (subscribe, change, resume, unsubscribe) gated behind subscription middleware.</li>
+        <li>Delivered AJAX-driven UI for templates, criteria, business profiles, galleries and enterprise compare.</li>
+      </ul>
+    </section>
+
+    <section id="challenges">
+      <h2>Technical challenges</h2>
+      <h3>AJAX charts without a public feed</h3>
+      <p>Feedback had to stay private to owners while still powering history, criteria averages, time-period trends and competition charts. Chart endpoints and the AJAX dashboard needed to aggregate scores without exposing individual responses on a public wall.</p>
+      <h3>Stripe plan lifecycle</h3>
+      <p>Four subscription actions (subscribe, change, resume and cancel) sit behind plan middleware. Features such as reports and enterprise compare had to remain gated when a business paused or switched plans, without breaking in-flight feedback capture.</p>
+      <h3>Twilio alerts that operators can act on</h3>
+      <p>Low-average scores trigger email and Twilio SMS, with scheduled PDF jobs for owners who do not live in the dashboard. The challenge was routing the right alert to the right representative without turning every score into noise.</p>
+    </section>
+
+    <section id="architecture">
+      <h2>What I built</h2>
+      <h3>Payments</h3>
+      <p>Stripe subscription plans (subscribe, change, resume, unsubscribe) gated behind subscription middleware.</p>
+      <h3>Background jobs</h3>
+      <p>Scheduled PDF report jobs and low-average email/SMS alerts so owners who do not live in the dashboard still get signal.</p>
+      <h3>Security</h3>
+      <p>Feedback stays private to owners and representatives. Chart endpoints aggregate scores without exposing individual responses on a public wall.</p>
+
+      <figure class="shot">
+        <img src="{{root}}assets/screens/zimdle-chart.webp" alt="Feedback dashboard with an overall score trend, scores by criteria and a low-score alert" width="1200" height="800" loading="lazy">
+        <figcaption>The owner’s private view: the trend, the weak spot, and the alert it triggered. Redrawn with sample data.</figcaption>
+      </figure>
+
+      <h3>Feedback loop</h3>
+      <ol class="flow" aria-label="Feedback loop">
+        <li><b>Capture</b><span>Private feedback</span></li>
+        <li><b>Score</b><span>By criteria and overall</span></li>
+        <li><b>Chart</b><span>Trends and PDF reports</span></li>
+        <li><b>Alert</b><span>Email or SMS when scores drop</span></li>
+      </ol>
+      <p class="diagram-cap">A response comes in privately, feeds the charts, and triggers an alert when scores drop.</p>
+
+      <h3>SaaS surface map</h3>
+      <div class="cap-grid">
+        <div class="cap"><b>Templates &amp; criteria</b><span>Custom feedback templates with per-criteria scoring</span></div>
+        <div class="cap"><b>Dashboard charts</b><span>History, averages, time-period and competition charts</span></div>
+        <div class="cap"><b>Stripe plans</b><span>Subscribe, change, resume, unsubscribe with plan gates</span></div>
+        <div class="cap"><b>Enterprise compare</b><span>Multi-business compare reports and push notifications</span></div>
+      </div>
+
+      <h3>How it fits together</h3>
+      <div class="arch" role="group" aria-label="Zimdle architecture">
+        <div><p>Who uses it</p><ul><li>Customers giving feedback</li><li>Business owners</li><li>Enterprise accounts</li></ul></div>
+        <div class="core"><p>Core</p><ul><li>Laravel 5.3 with an AJAX dashboard</li></ul></div>
+        <div><p>Connected to</p><ul><li>Stripe subscriptions</li><li>Twilio SMS</li><li>DomPDF reports</li></ul></div>
+      </div>
+      <p class="diagram-cap">Plan limits are checked in the core, before reports or comparisons open.</p>
+    </section>
+
+    <section id="outcomes">
+      <h2>Results</h2>
+      <p>Full-stack SaaS delivery across structured private feedback, analytics, reporting and operational alerts, including <strong>4 Stripe subscription lifecycle actions</strong> (subscribe, change, resume, cancel) gated behind plan middleware.</p>
+      <ul>
+        <li>4 Stripe subscription lifecycle actions gated behind plan middleware.</li>
+        <li>Private feedback routed to owners with trend charts, PDF reports and Twilio/email alerts.</li>
+        <li>Structured private signal instead of relying only on public social reviews.</li>
+      </ul>
+    </section>
+
+    <section id="technology">
+      <h2>Technology</h2>
+      <ul>
+        <li><strong>Stack:</strong> Laravel 5.3, JavaScript, jQuery, AJAX, Bootstrap, Sass, Git, JSON</li>
+        <li><strong>Integrations:</strong> Stripe Cashier, Twilio, DomPDF, c-pchart chart generation, push notifications</li>
+        <li><strong>Product surface:</strong> private feedback, criteria/templates, charts, PDF reports, alerts, enterprise compare</li>
+      </ul>
+    </section>
