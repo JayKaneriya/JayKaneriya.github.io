@@ -91,9 +91,11 @@ body { font-family: var(--sans); color: var(--ink); font-size: 14px; line-height
   html, body { background: #fff !important; }
   .toolbar { display: none !important; }
   .page-wrap { padding: 0; }
-  .sheet { box-shadow: none; max-width: 100%; width: 100%; padding: 16mm 16mm; }
-  .job, .proj { page-break-inside: avoid; }
-  @page { size: A4; margin: 0; }
+  .sheet { box-shadow: none; max-width: 100%; width: 100%; padding: 0 16mm; }
+  .doc-header, .doc-body, .doc-footer { zoom: .8; }
+  .proj, .job-bullets li, .job-header, .tags { break-inside: avoid; }
+  .sec-heading, .job-header, .job-org { break-after: avoid; }
+  @page { size: A4; margin: 14mm 0; }
 }
 @media (max-width: 700px) {
   .sheet { padding: 28px 20px; }
@@ -232,6 +234,16 @@ body { font-family: var(--sans); color: var(--ink); font-size: 14px; line-height
 
       <div class="proj">
         <div class="proj-header">
+          <span class="proj-name">Sunrise Manufacturers &mdash; ERP &amp; Brand Websites</span>
+          <span class="proj-type">Client project &middot; India</span>
+        </div>
+        <div class="proj-meta">Through LogBold, my company &middot; Bath fittings</div>
+        <p class="proj-desc">One ERP connected to two brand websites, Aquatic and Q-Bon, so a product is changed once and both sites follow. Mobile app in progress.</p>
+        <div class="tags"><span>ERP</span><span>Brand websites</span><span>Mobile app, in progress</span></div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-header">
           <span class="proj-name">Exception Tracker</span>
           <span class="proj-type">Independent &middot; In progress</span>
         </div>
@@ -332,7 +344,7 @@ body { font-family: var(--sans); color: var(--ink); font-size: 14px; line-height
 
   <div class="doc-footer">
     <p>Jay Kaneriya &middot; jay.kaneriya8@gmail.com &middot; +91 85300 78687 &middot; Rajkot, India (IST)</p>
-    <p><a href="cv.html">Web CV</a> | <a href="Jay_Kaneriya_CV_2026.pdf">Download PDF</a></p>
+    <p><a href="https://jaykaneriya.github.io/cv.html">Web CV</a> | <a href="https://jaykaneriya.github.io/Jay_Kaneriya_CV_2026.pdf">Download PDF</a></p>
   </div>
 
 </div>

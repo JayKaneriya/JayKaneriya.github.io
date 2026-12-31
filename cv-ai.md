@@ -70,19 +70,16 @@ Senior Full-Stack Laravel/PHP Developer with 9+ years of experience building pro
 - Private feedback SaaS with charts, criteria templates, PDF reports, Twilio alerts, and Stripe plans
 - Case study: https://jaykaneriya.github.io/case-studies/zimdle.html
 
+#### Sunrise Manufacturers — ERP and Brand Websites
+- Role: Developer, through LogBold Technologies (own company)
+- One ERP connected to two brand websites, Aquatic and Q-Bon, so a product is changed once and both sites follow. Mobile app in progress.
+- Websites: https://aquatic.sunrisemanufacturers.com/ and https://qbon.sunrisemanufacturers.com/
+
 #### Exception Tracker (Personal Project) — In progress
 - Type: Multi-tenant observability SaaS
 - Stack: Laravel, Sanctum, Horizon, PostgreSQL, Redis, Stripe, multi-language SDKs
 - Ingests, groups, and triages exceptions with uptime monitors, session replay, alerts, and billing
 - Case study: https://jaykaneriya.github.io/case-studies/exception-tracker.html
-
-<!--
-#### Resident App (Personal Project) — In development
-- Type: Multi-tenant housing society platform
-- Stack: Laravel 11, Inertia/React, Expo (React Native), stancl/tenancy, Razorpay, Stripe
-- Notices, maintenance / complaints, visitors, amenities, billing, and admin/resident/guard workflows across web and mobile
-- Case study: https://jaykaneriya.github.io/case-studies/resident-app.html
--->
 
 <!--
 DEFERRED — Multi-Vendor eCommerce Marketplace + SaaS Subscription Management Platform

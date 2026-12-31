@@ -179,6 +179,10 @@ const doc = new Document({
       new Paragraph({ spacing: { after: 40 }, children: [dim("Full Stack  \u00b7  Laravel 5.3  \u00b7  Stripe  \u00b7  Analytics")] }),
       body("Private feedback collection with Stripe subscription plans, scheduled reporting, PDF generation and Twilio SMS alerts for business performance monitoring."),
 
+      new Paragraph({ spacing: { before: 100, after: 10 }, children: [new TextRun({ text: "Sunrise Manufacturers \u2014 ERP & Brand Websites", bold: true, size: 23, color: INK, font: "Calibri" }), dim("   |   Client project  \u00b7  India")] }),
+      new Paragraph({ spacing: { after: 40 }, children: [dim("Through LogBold, my company  \u00b7  Bath fittings")] }),
+      body("One ERP connected to two brand websites, Aquatic and Q-Bon, so a product is changed once and both sites follow. Mobile app in progress."),
+
       new Paragraph({ spacing: { before: 100, after: 10 }, children: [new TextRun({ text: "Exception Tracker \u2014 Observability SaaS", bold: true, size: 23, color: INK, font: "Calibri" }), dim("   |   Independent  \u00b7  In progress")] }),
       new Paragraph({ spacing: { after: 40 }, children: [dim("Personal project  \u00b7  Architecture sample")] }),
       body("Multi-tenant exception monitoring with issue grouping, SDK integrations, uptime monitors, session replay, Horizon-backed queues and Stripe billing."),
