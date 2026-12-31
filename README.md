@@ -17,8 +17,6 @@ Pages are generated. Edit the sources, then run `node scripts/build-pages.mjs`.
 
 Then run `node scripts/check-links.mjs` and `node scripts/generate-sitemap.mjs`.
 
-`scripts/update-case-studies.mjs` belongs to the old layout. Do not run it.
-
 ## Design system
 
 Tokens live at the top of `assets/css/site.css`.
