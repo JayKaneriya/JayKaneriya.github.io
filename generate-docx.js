@@ -99,7 +99,7 @@ const doc = new Document({
           bold("9+ years"),
           new TextRun({ text: " shipping production web applications for education, eCommerce and SaaS. Most recently ", size: 21, color: MUTED, font: "Calibri" }),
           bold("Senior Web Application Developer at Paperly"),
-          new TextRun({ text: " (Perth, Australia \u2014 remote), leading end-to-end module development on a Laravel / Vue school-management platform used daily by thousands of teachers and parents across 250+ Australian schools. Available for ", size: 21, color: MUTED, font: "Calibri" }),
+          new TextRun({ text: " (Perth, Australia \u2014 remote), leading end-to-end module development on a Laravel / Vue school-management platform used daily by thousands of teachers and parents across Australian schools. Available for ", size: 21, color: MUTED, font: "Calibri" }),
           bold("remote full-time roles"),
           new TextRun({ text: " and ", size: 21, color: MUTED, font: "Calibri" }),
           bold("freelance Laravel projects"),
@@ -130,7 +130,7 @@ const doc = new Document({
         ],
       }),
       new Paragraph({ spacing: { after: 60 }, children: [dim("Paperly  \u00b7  Perth, Western Australia (Remote)  \u00b7  EdTech SaaS")] }),
-      bullet("Led end-to-end feature development on a multi-school Laravel / Vue SaaS platform used daily by thousands of teachers and parents across 250+ Australian schools."),
+      bullet("Led end-to-end feature development on a multi-school Laravel / Vue SaaS platform used daily by thousands of teachers and parents across Australian schools."),
       bullet("Built excursion management, sports scheduling, music programs, parent-teacher interview booking, assessment calendars and digital permission forms as full production modules."),
       bullet("Delivered dynamic form builder, workflow automation engine, geolocation-based roll-call and multi-school SIS integrations from design through to deployment."),
       bullet("Designed and maintained REST API contracts and MySQL schemas; integrated third-party services in Agile sprints with the Perth team."),
@@ -169,7 +169,7 @@ const doc = new Document({
 
       new Paragraph({ spacing: { before: 80, after: 10 }, children: [new TextRun({ text: "Paperly \u2014 School Management Platform", bold: true, size: 23, color: INK, font: "Calibri" }), dim("   |   Professional  \u00b7  2022\u20132026  \u00b7  Australia")] }),
       new Paragraph({ spacing: { after: 40 }, children: [dim("Senior Web Application Developer  \u00b7  EdTech SaaS  \u00b7  Laravel / Vue.js")] }),
-      body("K-12 school operations platform: excursions, sports, music, parent-teacher interviews, forms, workflow automation and geolocation roll-call \u2014 live at scale across 250+ Australian schools."),
+      body("K-12 school operations platform: excursions, sports, music, parent-teacher interviews, forms, workflow automation and geolocation roll-call \u2014 live across Australian schools. Paperly publicly reports 250+ schools joined for 2026."),
 
       new Paragraph({ spacing: { before: 100, after: 10 }, children: [new TextRun({ text: "Megathy \u2014 On-Demand Grocery & Food Delivery", bold: true, size: 23, color: INK, font: "Calibri" }), dim("   |   Professional  \u00b7  Saudi Arabia")] }),
       new Paragraph({ spacing: { after: 40 }, children: [dim("Full Stack  \u00b7  Laravel APIs + Vue Admin + Mobile Apps")] }),
