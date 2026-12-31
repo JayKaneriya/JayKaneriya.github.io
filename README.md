@@ -28,7 +28,7 @@ Tokens live at the top of `assets/css/site.css`.
 
 ## Also included
 
-- Contact form (FormSubmit) + hire CTAs
+- Contact form (opens the visitor's email app or WhatsApp, no form service) + hire CTAs
 - Engagement options (full-time / retainer / project priced by module)
 - User CV + ATS/AI CV (`cv.html`, `cv-ai.html`, `cv-ai.md`)
 

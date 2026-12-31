@@ -62,13 +62,7 @@
         <li><a href="https://www.linkedin.com/in/jaykaneriya/" target="_blank" rel="noopener">LinkedIn <svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
       </ul>
     </div>
-    <form class="form" action="https://formsubmit.co/jay.kaneriya8@gmail.com" method="POST" id="contactForm">
-      <p class="form-status" id="formStatus" role="status" hidden>Your message was sent. I’ll reply by email.</p>
-      <input type="hidden" name="_subject" value="New inquiry — jaykaneriya.github.io">
-      <input type="hidden" name="_captcha" value="true">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://jaykaneriya.github.io/contact.html?sent=1">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <form class="form" action="mailto:jay.kaneriya8@gmail.com" method="post" enctype="text/plain" id="contactForm" data-email="jay.kaneriya8@gmail.com" data-whatsapp="918530078687">
       <div class="field">
         <label for="project-type">What is it about?</label>
         <select id="project-type" name="project_type" required>
@@ -96,8 +90,12 @@
         <textarea id="message" name="message" rows="5" required aria-describedby="message-hint" data-error="Add a line or two about what you need."></textarea>
         <p class="hint" id="message-hint">Useful to include: what it should do, who will use it, and your target date.</p>
       </div>
-      <button class="btn btn-sun" type="submit"><span class="btn-text">Send message</span> <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
-      <p class="hint">Sent through FormSubmit. You may see a CAPTCHA first.</p>
+      <div class="send">
+        <button class="btn btn-sun" type="submit" value="email">Send by email <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        <button class="btn btn-line" type="submit" value="whatsapp" data-js hidden>Send on WhatsApp <svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+      </div>
+      <p class="hint">This opens your email app or WhatsApp with the message filled in. You press send there.</p>
+      <p class="form-status" id="formStatus" role="status" hidden></p>
     </form>
   </div>
 </section>

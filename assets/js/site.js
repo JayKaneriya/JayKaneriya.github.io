@@ -108,7 +108,6 @@
     if (map[params.get('type')]) type.value = map[params.get('type')];
     type.addEventListener('change', syncHint);
     syncHint();
-    if (params.get('sent') === '1') $('#formStatus').hidden = false;
 
     const check = (el) => {
       const field = el.closest('.field');
@@ -128,7 +127,8 @@
       return false;
     };
     const fields = $$('[data-error]', form);
-    const send = $('button[type=submit]', form);
+    const send = $('.send', form);
+    $('[data-js]', form).hidden = false;
     // An error appearing on blur moves the button, so a press on Send must not trigger it.
     let pressing = false;
     send.addEventListener('pointerdown', () => { pressing = true; });
@@ -139,13 +139,26 @@
       el.addEventListener('blur', () => { if (el.value && !pressing) check(el); });
       el.addEventListener('input', () => { if (el.closest('.field').classList.contains('bad')) check(el); });
     });
+    // No form service: the visitor's own email app or WhatsApp sends the message.
     form.addEventListener('submit', (e) => {
+      e.preventDefault();
       const bad = fields.filter((el) => !check(el));
-      if (bad.length) { e.preventDefault(); bad[0].focus(); return; }
-      send.setAttribute('aria-busy', 'true');
-      $('.btn-text', send).textContent = 'Sending';
+      if (bad.length) { bad[0].focus(); return; }
+      const val = (id) => $(`#${id}`).value.trim();
+      const text = `${val('message')}\n\n${val('name')}\n${val('email')}`;
+      const status = $('#formStatus');
+      const viaWhatsApp = e.submitter && e.submitter.value === 'whatsapp';
+      if (viaWhatsApp) {
+        window.open(`https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(`${type.value}\n\n${text}`)}`, '_blank', 'noopener');
+      } else {
+        const body = encodeURIComponent(text.replace(/\r?\n/g, '\r\n'));
+        location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(`${type.value}: ${val('name')}`)}&body=${body}`;
+      }
+      status.textContent = viaWhatsApp
+        ? 'WhatsApp should now be open with your message. Press send there.'
+        : `Your email app should now be open with your message. Press send there. Nothing opened? Write to ${form.dataset.email}.`;
+      status.hidden = false;
     });
-    addEventListener('pageshow', () => { send.removeAttribute('aria-busy'); $('.btn-text', send).textContent = 'Send message'; });
   }
 
   /* ---------- Case study contents list ---------- */
