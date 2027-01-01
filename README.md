@@ -13,7 +13,7 @@ Pages are generated. Edit the sources, then run `node scripts/build-pages.mjs`.
 - `scripts/site/partials/`, `scripts/site/layout.mjs`: shared sections, head, nav, footer
 - `scripts/art/cards.html`: source for `assets/art/` and `og-image.jpg`
 - `scripts/art/screens.html`: source for `assets/screens/` (case study screens)
-- `cv.html`, `cv-ai.html`, `cv-doc.html`: edited directly
+- `cv-ai.html`, `cv-doc.html`: edited directly
 
 Then run `node scripts/check-links.mjs` and `node scripts/generate-sitemap.mjs`.
 
