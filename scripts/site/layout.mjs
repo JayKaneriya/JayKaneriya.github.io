@@ -48,7 +48,7 @@ function head(meta, root) {
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>${meta.title}</title>
 <meta name="description" content="${meta.description}">
 <meta name="author" content="Jay Kaneriya">
@@ -112,10 +112,12 @@ function footer(meta, root) {
         <p>Full-stack developer in Rajkot, India.<br>Client projects run through my company, <a href="${root}services">LogBold</a>.</p>
         <button class="copy" type="button" data-copy="jay.kaneriya8@gmail.com">jay.kaneriya8@gmail.com ${icon('copy')}${icon('check')}</button>
       </div>
-      <nav aria-label="Footer">
+      <nav aria-labelledby="footerPages">
+        <p class="footer-label" id="footerPages">Pages</p>
         ${NAV.map(([h, l]) => `<a href="${root}${h}">${l}</a>`).join('')}<a href="${root}contact">Contact</a>
       </nav>
-      <nav aria-label="Profiles">
+      <nav aria-labelledby="footerConnect">
+        <p class="footer-label" id="footerConnect">Connect</p>
         <a href="https://www.linkedin.com/in/jaykaneriya/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/JayKaneriya" target="_blank" rel="noopener">GitHub</a>
         <a href="https://wa.me/918530078687" target="_blank" rel="noopener">WhatsApp</a>

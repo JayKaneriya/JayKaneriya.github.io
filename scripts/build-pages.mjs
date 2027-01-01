@@ -48,12 +48,14 @@ function caseStudy(meta, body) {
     </div>
   </div>
 </header>
-<div class="wrap case-body" data-sky="day">
+<div data-sky="day">
+<div class="wrap case-body">
   <nav class="toc" aria-label="On this page"><ol>${toc.map(([, id, t]) => `<li><a href="#${slug(id)}">${t}</a></li>`).join('')}</ol></nav>
   <article class="prose">
 ${body.trim()}
     <p class="next"><a class="btn btn-ink" href="${meta.next[1]}">Next: ${meta.next[0]} {{icon:arrow}}</a></p>
   </article>
+</div>
 </div>`;
 }
 

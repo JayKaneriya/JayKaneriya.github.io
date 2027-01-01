@@ -9,15 +9,21 @@
 
   /* ---------- Nav: takes the tone of the section underneath it ---------- */
   const nav = $('#nav');
-  const skies = $$('[data-sky]');
+  const skies = $$('[data-sky]:not(.logbold)');
+  const themeMeta = $('meta[name="theme-color"]');
   let ticking = false;
   const paintNav = () => {
     ticking = false;
-    const under = skies.filter((s) => { const r = s.getBoundingClientRect(); return r.top <= 40 && r.bottom > 40; }).pop();
+    const probe = Math.max(40, Math.round(nav.getBoundingClientRect().height * 0.6));
+    const under = skies.filter((s) => { const r = s.getBoundingClientRect(); return r.top <= probe && r.bottom > probe; }).pop();
     if (under) nav.classList.toggle('on-day', under.dataset.sky === 'day');
     // See-through only at the top of the page and while the dawn scene is held still.
     const held = under && under.id === 'dawn' && Math.abs(under.getBoundingClientRect().top) < 2;
     nav.classList.toggle('solid', scrollY > 16 && !held);
+    if (themeMeta) {
+      const dayNav = nav.classList.contains('on-day') && (nav.classList.contains('solid') || document.body.classList.contains('nav-open'));
+      themeMeta.content = dayNav ? '#edf2f7' : '#0b1730';
+    }
   };
   const queueNav = () => { if (!ticking) { ticking = true; requestAnimationFrame(paintNav); } };
   addEventListener('scroll', queueNav, { passive: true });
@@ -29,6 +35,7 @@
     document.body.classList.toggle('nav-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     $('.menu-word', toggle).textContent = open ? 'Close' : 'Menu';
+    paintNav();
   };
   toggle.addEventListener('click', () => setMenu(!document.body.classList.contains('nav-open')));
   $$('#navLinks a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
