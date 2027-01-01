@@ -17,8 +17,9 @@
     const probe = Math.max(40, Math.round(nav.getBoundingClientRect().height * 0.6));
     const under = skies.filter((s) => { const r = s.getBoundingClientRect(); return r.top <= probe && r.bottom > probe; }).pop();
     if (under) nav.classList.toggle('on-day', under.dataset.sky === 'day');
-    // See-through only at the top of the page and while the dawn scene is held still.
+    // See-through only while the dawn scene is held still.
     const held = under && under.id === 'dawn' && Math.abs(under.getBoundingClientRect().top) < 2;
+    nav.classList.toggle('clear', Boolean(held) && !document.body.classList.contains('nav-open'));
     nav.classList.toggle('solid', scrollY > 16 && !held);
     if (themeMeta) {
       const dayNav = nav.classList.contains('on-day') && (nav.classList.contains('solid') || document.body.classList.contains('nav-open'));

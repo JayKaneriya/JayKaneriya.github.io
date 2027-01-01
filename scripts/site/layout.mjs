@@ -1,5 +1,12 @@
 // Shared page shell: head, icons, nav, footer.
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 const ORIGIN = 'https://jay.logbold.com';
+const SITE_ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
+const assetVer = (rel) => createHash('sha256').update(readFileSync(join(SITE_ROOT, rel))).digest('hex').slice(0, 8);
 
 const stroke = {
   arrow: '<path d="M5 12h14M12 5l7 7-7 7"/>',
@@ -71,7 +78,7 @@ ${meta.noindex ? '' : `<link rel="canonical" href="${url}">
 <link rel="icon" type="image/png" sizes="32x32" href="${root}favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="${root}apple-touch-icon.png">
 <link rel="preload" href="${root}assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${root}assets/css/site.css">
+<link rel="stylesheet" href="${root}assets/css/site.css?v=${assetVer('assets/css/site.css')}">
 ${ld.map((j) => `<script type="application/ld+json">\n${j}\n</script>`).join('\n')}
 </head>`;
 }
@@ -143,7 +150,7 @@ ${body.trim()}
 ${footer(meta, root)}
 <script src="${root}assets/vendor/gsap.min.js" defer></script>
 <script src="${root}assets/vendor/ScrollTrigger.min.js" defer></script>
-<script src="${root}assets/js/site.js" defer></script>
+<script src="${root}assets/js/site.js?v=${assetVer('assets/js/site.js')}" defer></script>
 ${meta.scripts ? meta.scripts.map((s) => `<script type="module" src="${root}${s}"></script>`).join('\n') + '\n' : ''}</body>
 </html>
 `;
