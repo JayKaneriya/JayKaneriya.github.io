@@ -62,13 +62,13 @@ Senior Full-Stack Laravel/PHP Developer with 9+ years of experience building pro
 - Stack: Laravel, Vue.js, MySQL, Payfort, FCM, Twilio
 - Built Laravel APIs and Vue admin for Eastern Saudi Arabia grocery and restaurant delivery
 - Multi-store catalogue, scheduled slots, collectors/drivers/dispatchers, payments, rewards, live chat
-- Case study: https://jaykaneriya.github.io/case-studies/megathy.html
+- Case study: https://jaykaneriya.github.io/case-studies/megathy
 
 #### Zimdle — Customer Feedback Platform
 - Role: Full Stack Developer
 - Stack: Laravel, Stripe, AJAX, Charts, Twilio
 - Private feedback SaaS with charts, criteria templates, PDF reports, Twilio alerts, and Stripe plans
-- Case study: https://jaykaneriya.github.io/case-studies/zimdle.html
+- Case study: https://jaykaneriya.github.io/case-studies/zimdle
 
 #### Sunrise Manufacturers — ERP and Brand Websites
 - Role: Developer, through LogBold Technologies (own company)
@@ -79,7 +79,7 @@ Senior Full-Stack Laravel/PHP Developer with 9+ years of experience building pro
 - Type: Multi-tenant observability SaaS
 - Stack: Laravel, Sanctum, Horizon, PostgreSQL, Redis, Stripe, multi-language SDKs
 - Ingests, groups, and triages exceptions with uptime monitors, session replay, alerts, and billing
-- Case study: https://jaykaneriya.github.io/case-studies/exception-tracker.html
+- Case study: https://jaykaneriya.github.io/case-studies/exception-tracker
 
 <!--
 DEFERRED — Multi-Vendor eCommerce Marketplace + SaaS Subscription Management Platform

@@ -23,12 +23,14 @@ export const icon = (name) => {
 };
 
 const NAV = [
-  ['projects.html', 'Projects'],
-  ['services.html', 'LogBold'],
-  ['skills.html', 'Skills'],
-  ['about.html', 'About'],
-  ['cv.html', 'CV'],
+  ['projects', 'Projects'],
+  ['services', 'LogBold'],
+  ['skills', 'Skills'],
+  ['about', 'About'],
+  ['cv', 'CV'],
 ];
+
+const cleanPath = (p) => (p === 'index.html' ? '' : p.replace(/\.html$/, ''));
 
 const breadcrumbLd = (crumbs) =>
   JSON.stringify({
@@ -40,7 +42,7 @@ const breadcrumbLd = (crumbs) =>
   });
 
 function head(meta, root) {
-  const url = `${ORIGIN}/${meta.path === 'index.html' ? '' : meta.path}`;
+  const url = `${ORIGIN}/${cleanPath(meta.path)}`;
   const ld = [...(meta.jsonLd || []), ...(meta.crumbs ? [breadcrumbLd(meta.crumbs)] : [])];
   return `<!DOCTYPE html>
 <html lang="en">
@@ -75,17 +77,18 @@ ${ld.map((j) => `<script type="application/ld+json">\n${j}\n</script>`).join('\n
 }
 
 const nav = (meta, root) => {
-  const current = meta.path.startsWith('case-studies/') ? 'projects.html' : meta.path;
+  const slug = cleanPath(meta.path);
+  const current = slug.startsWith('case-studies/') ? 'projects' : slug;
   return `<header class="nav" id="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="${root}index.html"${current === 'index.html' ? ' aria-current="page"' : ''}>
+    <a class="brand" href="${root || './'}"${current === '' ? ' aria-current="page"' : ''}>
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M12 9v10a3.5 3.5 0 0 1-7 0M18 9v14M27 9l-9 8M20.5 15l6.5 8"/></svg>
       Jay Kaneriya
     </a>
     <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks"><span class="menu-word">Menu</span><i aria-hidden="true"></i></button>
     <nav class="nav-links" id="navLinks" aria-label="Primary">
       ${NAV.map(([h, l]) => `<a href="${root}${h}"${h === current ? ' aria-current="page"' : ''}>${l}</a>`).join('\n      ')}
-      <a class="btn btn-sun btn-small" href="${root}contact.html"${current === 'contact.html' ? ' aria-current="page"' : ''}>Contact</a>
+      <a class="btn btn-sun btn-small" href="${root}contact"${current === 'contact' ? ' aria-current="page"' : ''}>Contact</a>
     </nav>
   </div>
 </header>`;
@@ -106,11 +109,11 @@ function footer(meta, root) {
     <div class="footer-top">
       <div>
         <p class="footer-brand">Jay Kaneriya</p>
-        <p>Full-stack developer in Rajkot, India.<br>Client projects run through my company, <a href="${root}services.html">LogBold</a>.</p>
+        <p>Full-stack developer in Rajkot, India.<br>Client projects run through my company, <a href="${root}services">LogBold</a>.</p>
         <button class="copy" type="button" data-copy="jay.kaneriya8@gmail.com">jay.kaneriya8@gmail.com ${icon('copy')}${icon('check')}</button>
       </div>
       <nav aria-label="Footer">
-        ${NAV.map(([h, l]) => `<a href="${root}${h}">${l}</a>`).join('')}<a href="${root}contact.html">Contact</a>
+        ${NAV.map(([h, l]) => `<a href="${root}${h}">${l}</a>`).join('')}<a href="${root}contact">Contact</a>
       </nav>
       <nav aria-label="Profiles">
         <a href="https://www.linkedin.com/in/jaykaneriya/" target="_blank" rel="noopener">LinkedIn</a>

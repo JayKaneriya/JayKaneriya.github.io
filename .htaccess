@@ -1,0 +1,29 @@
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+# Redirect /index.html to /
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ / [R=301,L]
+
+# Redirect explicit .html URLs to clean extensionless URLs (keep 404.html and google*.html)
+RewriteCond %{THE_REQUEST} \s/+([^\s?]+?)\.html[\s?] [NC]
+RewriteCond %1 !^404$ [NC]
+RewriteCond %1 !^google[0-9a-f]+$ [NC]
+RewriteRule ^(.+)\.html$ /$1 [R=301,L]
+
+# Avoid 403 on /case-studies directory
+RewriteRule ^case-studies/?$ /projects [R=301,L]
+
+# Strip trailing slash when a matching .html file exists
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# Serve clean URLs from their .html files
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]

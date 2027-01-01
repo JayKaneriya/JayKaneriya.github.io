@@ -21,7 +21,7 @@ function locFor(file) {
   const rel = relative(ROOT, file).split('\\').join('/');
   if (SKIP.has(rel) || /^google[0-9a-f]+\.html$/i.test(rel.split('/').pop())) return null;
   if (rel === 'index.html') return `${ORIGIN}/`;
-  return `${ORIGIN}/${posix.normalize(rel)}`;
+  return `${ORIGIN}/${posix.normalize(rel).replace(/\.html$/, '')}`;
 }
 
 const urls = walk(ROOT)

@@ -55,7 +55,7 @@
     "@type": "ProfessionalService",
     "@id": "https://jaykaneriya.github.io/#service",
     "name": "LogBold Technologies",
-    "url": "https://jaykaneriya.github.io/services.html",
+    "url": "https://jaykaneriya.github.io/services",
     "image": "https://jaykaneriya.github.io/og-image.jpg",
     "description": "Websites, online shops, ERP, web and mobile apps, integrations and AI automation, built the way the client wants.",
     "areaServed": "Worldwide",

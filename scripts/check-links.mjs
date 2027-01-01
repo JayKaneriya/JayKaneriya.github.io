@@ -36,7 +36,11 @@ for (const page of pages) {
     const clean = href.split('#')[0].split('?')[0];
     if (!clean) continue;
     const target = clean.startsWith('/') ? join(root, clean) : resolve(dirname(page), clean);
-    if (!existsSync(target)) {
+    const exists =
+      existsSync(target) ||
+      existsSync(`${target}.html`) ||
+      existsSync(join(target, 'index.html'));
+    if (!exists || /\.html$/i.test(clean)) {
       broken.push({ page: page.replace(root, ''), href });
     }
   }
