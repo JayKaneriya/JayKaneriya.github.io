@@ -2,7 +2,7 @@
 
 Portfolio of a senior full-stack developer. Client projects run through LogBold (`services.html`).
 
-**Live:** https://jaykaneriya.github.io
+**Live:** https://jay.logbold.com
 
 ## Editing the site
 

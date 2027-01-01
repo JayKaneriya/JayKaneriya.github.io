@@ -1,5 +1,5 @@
 // Shared page shell: head, icons, nav, footer.
-const ORIGIN = 'https://jaykaneriya.github.io';
+const ORIGIN = 'https://jay.logbold.com';
 
 const stroke = {
   arrow: '<path d="M5 12h14M12 5l7 7-7 7"/>',

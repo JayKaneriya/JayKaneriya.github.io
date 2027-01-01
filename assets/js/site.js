@@ -150,7 +150,7 @@
         const details = [['Name', val('name')], ['Email', val('email')], ['Phone', val('phone')]]
           .filter(([, v]) => v)
           .map(([k, v]) => `${bold(`${k}:`)} ${v}`);
-        return ['Hello Jay,', `${bold('About:')} ${type.value}`, val('message'), details.join('\n'), 'Sent from jaykaneriya.github.io'].join('\n\n');
+        return ['Hello Jay,', `${bold('About:')} ${type.value}`, val('message'), details.join('\n'), `Sent from ${location.hostname || 'jay.logbold.com'}`].join('\n\n');
       };
       const status = $('#formStatus');
       const viaWhatsApp = e.submitter && e.submitter.value === 'whatsapp';

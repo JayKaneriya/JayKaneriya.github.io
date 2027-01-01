@@ -3,7 +3,7 @@ import { dirname, join, posix, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const ORIGIN = 'https://jaykaneriya.github.io';
+const ORIGIN = 'https://jay.logbold.com';
 const SKIP = new Set(['404.html']);
 
 function walk(dir) {

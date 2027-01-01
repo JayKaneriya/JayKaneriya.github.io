@@ -2,11 +2,11 @@
   {
     "@context": "https://schema.org",
     "@type": "Person",
-    "@id": "https://jaykaneriya.github.io/#person",
+    "@id": "https://jay.logbold.com/#person",
     "name": "Jay Kaneriya",
     "jobTitle": "Senior Full-Stack Developer",
-    "url": "https://jaykaneriya.github.io/",
-    "image": "https://jaykaneriya.github.io/og-image.jpg",
+    "url": "https://jay.logbold.com/",
+    "image": "https://jay.logbold.com/og-image.jpg",
     "email": "mailto:jay.kaneriya8@gmail.com",
     "telephone": "+918530078687",
     "sameAs": [
@@ -42,21 +42,21 @@
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": "https://jaykaneriya.github.io/#website",
+    "@id": "https://jay.logbold.com/#website",
     "name": "Jay Kaneriya",
-    "url": "https://jaykaneriya.github.io/",
+    "url": "https://jay.logbold.com/",
     "description": "Portfolio of Jay Kaneriya, senior full-stack developer.",
     "publisher": {
-      "@id": "https://jaykaneriya.github.io/#person"
+      "@id": "https://jay.logbold.com/#person"
     }
   },
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "@id": "https://jaykaneriya.github.io/#service",
+    "@id": "https://jay.logbold.com/#service",
     "name": "LogBold Technologies",
-    "url": "https://jaykaneriya.github.io/services",
-    "image": "https://jaykaneriya.github.io/og-image.jpg",
+    "url": "https://jay.logbold.com/services",
+    "image": "https://jay.logbold.com/og-image.jpg",
     "description": "Websites, online shops, ERP, web and mobile apps, integrations and AI automation, built the way the client wants.",
     "areaServed": "Worldwide",
     "availableLanguage": [
@@ -65,7 +65,7 @@
       "gu"
     ],
     "provider": {
-      "@id": "https://jaykaneriya.github.io/#person"
+      "@id": "https://jay.logbold.com/#person"
     }
   }
 ]
